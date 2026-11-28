@@ -47,7 +47,6 @@ export default function SettingsPage() {
     <div className="workspace-page settings-workspace">
       <ReportTabs group="settings" />
       <PageHeader title={ <><Icon e="⚙️" size={22} /> {t("profile.branchSettings")}</> } />
-      <p className="u-muted t-sm mb-5">{t("set.subtitle")}</p>
 
       {loading ? (
         <div style={{ color: "var(--gray)", padding: 30, textAlign: "center" }}>{t("common.loading")}</div>
@@ -59,7 +58,6 @@ export default function SettingsPage() {
             <label className="d-flex jc-sb ai-c c-p">
               <div>
                 <div className="ui-strong">{t("set.qrTitle")}</div>
-                <div className="ui-meta">{t("set.qrSub")}</div>
               </div>
               <input type="checkbox" checked={qrRequired} onChange={(e) => setQrRequired(e.target.checked)} style={{ width: 20, height: 20 }} />
             </label>
@@ -67,7 +65,6 @@ export default function SettingsPage() {
 
           <div style={{ ...card, marginBottom: 12 }}>
             <div className="t-md fw-6 mb-1">{t("set.gpsTitle")}</div>
-            <div className="ui-sub">{t("set.gpsSub")}</div>
             <select className="form-input" aria-label={t("set.gpsTitle")} value={gpsMode} onChange={(e) => setGpsMode(e.target.value)}>
               <option value="off">{t("set.gpsOff")}</option>
               <option value="warn">{t("set.gpsWarn")}</option>
@@ -83,15 +80,15 @@ export default function SettingsPage() {
           </div>
 
           <div style={{ marginTop: 20, marginBottom: 8, fontSize: 12, fontWeight: 700, letterSpacing: 0.5, color: "var(--gray)", textTransform: "uppercase" }}>{t("set.devicesLocation")}</div>
-          <Link href="/settings/integrations" className="feature-card"><div className="feature-icon"><Icon e="🔌" size={22}/></div><div className="u-flex1"><div className="feature-title">{locale==="de"?"Integrationen":"Integrations"}</div><div className="feature-sub">{locale==="de"?"Kassenverbindungen und Datenquellen verwalten":"Manage till connections and data sources"}</div></div><span className="feature-chev">›</span></Link>
+          <Link href="/settings/integrations" className="feature-card"><div className="feature-icon"><Icon e="🔌" size={22}/></div><div className="u-flex1"><div className="feature-title">{locale==="de"?"Integrationen":"Integrations"}</div></div><span className="feature-chev">›</span></Link>
           <Link href="/kiosks" className="feature-card">
             <div className="feature-icon" style={{ background: "linear-gradient(135deg,#34495e,#5d6d7e)" }}><Icon e="🖥️" size={22} color="#fff" /></div>
-            <div className="u-flex1"><div className="feature-title">{t("kioskadm.title")}</div><div className="feature-sub">{t("kioskadm.subtitle")}</div></div>
+            <div className="u-flex1"><div className="feature-title">{t("kioskadm.title")}</div></div>
             <span className="feature-chev">›</span>
           </Link>
           <Link href="/geofence" className="feature-card">
             <div className="feature-icon" style={{ background: "linear-gradient(135deg,#1e6091,#2980b9)" }}><Icon e="📍" size={22} color="#fff" /></div>
-            <div className="u-flex1"><div className="feature-title">{t("geo.title")}</div><div className="feature-sub">{t("geo.subtitle")}</div></div>
+            <div className="u-flex1"><div className="feature-title">{t("geo.title")}</div></div>
             <span className="feature-chev">›</span>
           </Link>
         </>

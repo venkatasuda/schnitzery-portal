@@ -85,7 +85,6 @@ export default function ChecklistStatusPage() {
   return (
     <div className="workspace-page">
       <PageHeader title={ <><Icon e="✅" size={22} /> {t("checklist.statusTitle")}</> } />
-      <p className="u-muted t-sm mb-4">{t("checklist.statusSub")}</p>
 
       <div style={{ ...card, display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
         <label className="t-sm u-muted fs-0">{t("checklist.pickDate")}</label>
@@ -101,7 +100,6 @@ export default function ChecklistStatusPage() {
       {history.length > 0 && (
         <div style={{ ...card, marginBottom: 12 }}>
           <div className="t-sm fw-7 mb-h">{t("checklist.history")}</div>
-          <div className="t-xs u-muted mb-2">{t("checklist.historySub")}</div>
           <div style={{ maxHeight: 220, overflowY: "auto" }}>
             {history.map((d) => {
               const sel = d.date === date;

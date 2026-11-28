@@ -220,7 +220,6 @@ export default function StaffPage() {
         <dialog ref={addDialog} className="workspace-dialog" aria-labelledby="add-staff-title" onCancel={(e) => { if (adding) e.preventDefault(); else setShowAdd(false); }} onClose={() => setShowAdd(false)}>
           <div>
             <h2 id="add-staff-title" className="ui-dialog-title">{t("staff.addNewTitle")}</h2>
-            <div className="t-xs u-muted mb-4">{t("staff.addNewSub")}</div>
             <div className="workspace-form-grid">
               <Field label={t("staff.emailReq")}><input className="form-input" autoFocus type="email" autoComplete="off" value={addForm.email} onChange={(e) => setAddForm({ ...addForm, email: e.target.value })} placeholder="name@email.com" /></Field>
               <Field label={t("staff.tempPw")}><input className="form-input" type="password" autoComplete="new-password" value={addForm.password} onChange={(e) => setAddForm({ ...addForm, password: e.target.value })} placeholder={t("staff.minChars")} /></Field>

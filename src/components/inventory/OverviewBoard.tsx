@@ -18,13 +18,13 @@ type Group = "all" | "reorder" | "expiry" | "gaps";
 
 const COPY = {
   en: { value: "Stock value", products: "products", priced: "with a price", left: "left", close: "Valuation close", coverage: "Count coverage", counted: "counted in the last 2 days", stale: "not counted recently", allCounted: "All products counted", countSheet: "Count sheet",
-    inbound: "Open orders", open: "open", overdue: "overdue", noOverdue: "Nothing overdue", receiving: "Receive goods", risk: "Money at risk", wasteWeek: "waste this week", expiring: "expiring ≤ 3 days", wasteLog: "Waste log",
+    inbound: "Open orders", open: "open", overdue: "overdue", noOverdue: "Nothing overdue", receiving: "Receive goods", risk: "Money at risk", wasteWeek: "waste this week", expiring: "expired or ≤ 3 days", batch: "batch", batches: "batches", wasteLog: "Waste log",
     exceptions: "Needs action", all: "All", reorder: "Reorder", expiry: "Expiry", gaps: "Data gaps", reorderTitle: "Below reorder point", createOrder: "Reorder worksheet", order: "order",
     expiryTitle: "Expiring or expired batches", openBatches: "Batches", expired: "expired", gapsTitle: "Missing counts or prices", gapsNote: "Figures stay incomplete until fixed", noCount: "Never counted", noPrice: "No delivery price",
     count: "Count", setPrice: "Add price", inspect: "Open", noneReorder: "Nothing below its reorder point.", noneExpiry: "No batches expiring in the next 3 days.", noneGaps: "Every product is counted and priced.",
     byCategory: "Value by category", quick: "Quick actions", spot: "Count", receive: "Receive", kitchen: "Kitchen prep", period: "Period close", failed: "Inventory figures could not be loaded.", retry: "Retry", lastCount: "counted" },
   de: { value: "Bestandswert", products: "Artikel", priced: "mit Preis", left: "übrig", close: "Bestandsabschluss", coverage: "Zählabdeckung", counted: "in den letzten 2 Tagen gezählt", stale: "länger nicht gezählt", allCounted: "Alles gezählt", countSheet: "Zählliste",
-    inbound: "Offene Bestellungen", open: "offen", overdue: "überfällig", noOverdue: "Nichts überfällig", receiving: "Wareneingang", risk: "Geld im Risiko", wasteWeek: "Ausschuss diese Woche", expiring: "Ablauf ≤ 3 Tage", wasteLog: "Ausschuss",
+    inbound: "Offene Bestellungen", open: "offen", overdue: "überfällig", noOverdue: "Nichts überfällig", receiving: "Wareneingang", risk: "Geld im Risiko", wasteWeek: "Ausschuss diese Woche", expiring: "abgelaufen oder ≤ 3 Tage", batch: "Charge", batches: "Chargen", wasteLog: "Ausschuss",
     exceptions: "Handlungsbedarf", all: "Alle", reorder: "Nachbestellen", expiry: "Ablauf", gaps: "Datenlücken", reorderTitle: "Unter Meldebestand", createOrder: "Nachbestellung", order: "bestellen",
     expiryTitle: "Ablaufende oder abgelaufene Chargen", openBatches: "Chargen", expired: "abgelaufen", gapsTitle: "Fehlende Zählungen oder Preise", gapsNote: "Zahlen bleiben bis dahin unvollständig", noCount: "Nie gezählt", noPrice: "Kein Lieferpreis",
     count: "Zählen", setPrice: "Preis erfassen", inspect: "Öffnen", noneReorder: "Nichts unter dem Meldebestand.", noneExpiry: "Keine Chargen laufen in den nächsten 3 Tagen ab.", noneGaps: "Alle Artikel sind gezählt und bepreist.",
@@ -64,7 +64,7 @@ export default function OverviewBoard({ locale, fallback }: { locale: string; fa
       foot: g.stale ? <span className="tone-warn">{g.stale} {c.stale}</span> : <span className="tone-success">{c.allCounted}</span>, href: "/inventory/counts", action: c.countSheet },
     { key: "inbound", label: c.inbound, meta: `${r.openOrders} ${c.open}`, value: known(r.outstanding), tone: "",
       foot: r.overdue ? <span className="tone-danger">{r.overdue} {c.overdue}</span> : <span className="ui-muted">{c.noOverdue}</span>, href: "/inventory/purchasing?receive=1", action: c.receiving },
-    { key: "risk", label: c.risk, meta: `${r.expiry.length} ${c.openBatches}`, value: risk > 0 ? `${r.expiryValue.complete && r.waste.figure.complete ? "" : "≥ "}${money(risk)}` : "—", tone: risk > 0 ? " is-danger" : "",
+    { key: "risk", label: c.risk, meta: `${r.expiry.length} ${r.expiry.length === 1 ? c.batch : c.batches}`, value: risk > 0 ? `${r.expiryValue.complete && r.waste.figure.complete ? "" : "≥ "}${money(risk)}` : "—", tone: risk > 0 ? " is-danger" : "",
       foot: <span className="ui-muted">{money(r.waste.figure.value)} {c.wasteWeek} · {money(r.expiryValue.value)} {c.expiring}</span>, href: "/waste", action: c.wasteLog },
   ];
 

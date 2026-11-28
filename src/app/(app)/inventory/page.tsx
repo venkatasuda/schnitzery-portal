@@ -403,7 +403,7 @@ export default function InventoryPage() {
             </>
           )}
 
-          {tab === "forecast" && <details className="inventory-help"><summary>{locale==="de"?"Optionales Druckblatt":"Optional printable worksheet"}</summary><p>{locale==="de"?"Dieses Arbeitsblatt speichert keine Bestellung. Für verbindliche Bestellungen den Bestellentwurf oben verwenden.":"This worksheet does not save an order. Use the order draft above for tracked purchasing."}</p><Link href="/inventory/order">{locale==="de"?"Nachbestell-Arbeitsblatt öffnen":"Open reorder worksheet"}</Link></details>}
+          {tab === "forecast" && <Link className="ui-link-btn" href="/inventory/order">{locale==="de"?"Druckbares Nachbestellblatt":"Printable reorder worksheet"}</Link>}
           {/* ============ DELIVERIES ============ */}
           {tab === "deliveries" && (
             <div className="inventory-delivery-grid">
@@ -517,7 +517,6 @@ export default function InventoryPage() {
                           </div>
                         );
                       })}
-                      <div className="ui-note">{t("inv.varianceNote")}</div>
                     </div>
                   )}
 
@@ -563,7 +562,6 @@ export default function InventoryPage() {
 
           {tab === "forecast" && (
             <>
-              <div className="ui-sub">{t("inv.forecastIntro")}</div>
               <Link href="/stock-alerts" className="inventory-alert-link">{t("home.stockAlerts")} →</Link>
               {lowStock.length > 0 && <details className="inventory-operation-menu">
                 <summary>{t("inventoryWorkflow.exportShortages")}</summary>

@@ -35,7 +35,7 @@ export default function InventoryRecipesPage(){
  return <div className="inventory-page"><InventoryNav active="kitchen"/><PageHeader title={s("Recipe costing","Rezeptkalkulation")} subtitle={data?.branch.name}/>
 
   <details className="inventory-help"><summary>{s("Costing basis and reference prices","Kalkulationsgrundlage und Referenzpreise")}</summary>  <Link href="/inventory/prices">{s("Review ingredient prices","Zutatenpreise prüfen")}</Link></details>
-  {loading?<p role="status">{s("Loading…","Wird geladen…")}</p>:!data?<div className="card" role="alert"><p>{s("Recipe planning is unavailable. Choose a branch or contact the administrator.","Rezeptplanung nicht verfügbar. Filiale wählen oder Administration kontaktieren.")}</p><button className="btn-secondary" onClick={load}>{s("Retry","Erneut versuchen")}</button></div>:<>
+  {loading?<p role="status">{s("Loading…","Wird geladen…")}</p>:!data?<div className="card" role="alert"><p>{s("Choose a branch first.", "Zuerst eine Filiale wählen.")}</p><button className="btn-secondary" onClick={load}>{s("Retry","Erneut versuchen")}</button></div>:<>
    {error&&<p role="alert">{s("Could not save. Check the ingredient units and try again. Your draft is retained.","Speichern fehlgeschlagen. Zutateneinheiten prüfen und erneut versuchen. Der Entwurf bleibt erhalten.")}</p>}
    {saved&&<p role="status">{s("Recipe version saved.","Rezeptversion gespeichert.")}</p>}
    <Panel title={s("New recipe version","Neue Rezeptversion")}><form onSubmit={e=>{e.preventDefault();void save();}}><fieldset disabled={busy} className="inventory-recipe-fields"><legend className="sr-only">{s("Recipe inputs","Rezeptangaben")}</legend>

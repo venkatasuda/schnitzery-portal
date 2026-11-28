@@ -51,7 +51,6 @@ export default function DatevExport({ month, rows, approved }: { month: string; 
   return (
     <div className="card mt-4">
       <div className="card-title">{t("datev.title")}</div>
-      <p className="ui-sub">{t("datev.hint")}</p>
       {(edit || !saved) ? (
         <div className="d-flex f-col gap-3">
           <div className="d-flex gap-4 f-wrap">

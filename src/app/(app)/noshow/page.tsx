@@ -70,7 +70,6 @@ export default function NoShowPage() {
       {tab === "noshow" && (
         <div className="card">
           <div className="ui-title spaced">{t("ns.checkTitle")}</div>
-          <div className="ui-sub">{t("ns.checkSub")}</div>
           <div className="d-flex gap-2 mb-4">
             <input aria-label={t("ns.checkTitle")} type="date" value={date} onChange={(e) => setDate(e.target.value)} style={{ ...input, flex: 1 }} />
             <button onClick={checkNoShows} disabled={nsLoading} className="btn-gold">{nsLoading ? "…" : t("ns.check")}</button>
@@ -98,7 +97,6 @@ export default function NoShowPage() {
       {tab === "missing" && (
         <div className="card">
           <div className="ui-title">{t("ns.missingTitle")}</div>
-          <div className="t-xs u-muted mb-4">{t("ns.missingSub")}</div>
           {missLoading ? (
             <div className="u-muted t-sm u-center p-4">{t("common.loading")}</div>
           ) : (

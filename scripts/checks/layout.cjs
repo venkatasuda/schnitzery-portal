@@ -24,7 +24,7 @@ assert.equal(typeof exported.default, "function");
 for (const role of ["manager", "branch_owner", "brand_owner", "super_admin"]) {
   const html = renderToStaticMarkup(React.createElement(exported.default, { role }));
   assert.ok(html.includes('aria-current="page"'));
-  assert.equal(html.includes('href="/branches"'), ["brand_owner", "super_admin"].includes(role));
+  assert.equal(html.includes('href="/my-branches"'), ["brand_owner", "super_admin"].includes(role));
 }
 const layout = fs.readFileSync(path.join(root, "src/app/layout.tsx"), "utf8");
 for (const [route, section] of [["/checklist","/ops"],["/hours","/attendance-hub"],["/attendance/corrections","/attendance-hub"],["/simulator","/analytics"],["/staff/test","/staff"]]) {

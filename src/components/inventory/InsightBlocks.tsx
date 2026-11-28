@@ -11,11 +11,11 @@ type Ok = Extract<Awaited<ReturnType<typeof getInventoryInsights>>, { ok: true }
 export type InsightReport = Ok["report"];
 
 const COPY = {
-  en: { stock: "Stock value", counted: "counted in the last 2 days", waste: "Waste", spend: "Purchases", expiry: "Expiring ≤ 3 days", batches: "batches", expired: "expired",
+  en: { stock: "Stock value", counted: "counted in the last 2 days", waste: "Waste", spend: "Purchases", expiry: "Expired or ≤ 3 days", batches: "batches", batch: "batch", entry: "entry", expired: "expired",
     orders: "Open orders", open: "open", overdue: "overdue", vs: "vs period before", incomplete: "Incomplete", actions: "Needs action", none: "Nothing needs action",
     count: "Count", price: "Price up", expiryKind: "Expiry", order: "Overdue", wasteKind: "Waste", entries: "entries", unknown: "—", title: "This week", report: "Full report",
     failed: "Inventory figures could not be loaded.", retry: "Retry" },
-  de: { stock: "Bestandswert", counted: "in den letzten 2 Tagen gezählt", waste: "Ausschuss", spend: "Einkauf", expiry: "Ablauf ≤ 3 Tage", batches: "Chargen", expired: "abgelaufen",
+  de: { stock: "Bestandswert", counted: "in den letzten 2 Tagen gezählt", waste: "Ausschuss", spend: "Einkauf", expiry: "Abgelaufen oder ≤ 3 Tage", batches: "Chargen", batch: "Charge", entry: "Eintrag", expired: "abgelaufen",
     orders: "Offene Bestellungen", open: "offen", overdue: "überfällig", vs: "ggü. Vorperiode", incomplete: "Unvollständig", actions: "Handlungsbedarf", none: "Kein Handlungsbedarf",
     count: "Zählen", price: "Preis gestiegen", expiryKind: "Ablauf", order: "Überfällig", wasteKind: "Ausschuss", entries: "Einträge", unknown: "—", title: "Diese Woche", report: "Ganzer Bericht",
     failed: "Bestandszahlen konnten nicht geladen werden.", retry: "Erneut versuchen" },
@@ -37,10 +37,10 @@ export function InsightKpis({ report, locale }: { report: InsightReport; locale:
     { key: "stock", label: c.stock, value: cov.products ? known(report.stockValue) : "—", href: "/inventory/counts",
       tone: cov.products && cov.fresh < cov.products ? " warn" : "", ch: null, sub: `${cov.fresh}/${cov.products} ${c.counted}` },
     { key: "waste", label: c.waste, value: known(report.waste.figure), href: "/waste", tone: "",
-      ch: report.waste.entries ? delta(report.waste.figure, report.previousWaste.figure, true) : null /* nothing logged ≠ a 100% drop */, sub: `${report.waste.entries} ${c.entries}` },
+      ch: report.waste.entries ? delta(report.waste.figure, report.previousWaste.figure, true) : null /* nothing logged ≠ a 100% drop */, sub: `${report.waste.entries} ${report.waste.entries === 1 ? c.entry : c.entries}` },
     { key: "spend", label: c.spend, value: known(report.spend), href: "/inventory/purchasing", tone: "", ch: delta(report.spend, report.previousSpend, null), sub: "" },
     { key: "expiry", label: c.expiry, value: known(report.expiryValue), href: "/expiry", tone: expired ? " bad" : report.expiry.length ? " warn" : " good",
-      ch: null, sub: `${report.expiry.length} ${c.batches}${expired ? ` · ${expired} ${c.expired}` : ""}` },
+      ch: null, sub: `${report.expiry.length} ${report.expiry.length === 1 ? c.batch : c.batches}${expired ? ` · ${expired} ${c.expired}` : ""}` },
     { key: "orders", label: c.orders, value: known(report.outstanding), href: "/inventory/purchasing", tone: report.overdue ? " bad" : "",
       ch: null, sub: `${report.openOrders} ${c.open} · ${report.overdue} ${c.overdue}` },
   ];
