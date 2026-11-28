@@ -79,7 +79,7 @@ export default function SearchPage() {
               <div className="section-label d-flex ai-c gap-2"><Icon e="🏢" size={13} /> {t("search.branches")}</div>
               <div className="u-stack tight">
                 {res!.branches.map((b) => (
-                  <Link key={b.id} href="/branches" className="card" style={{ padding: 12, display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
+                  <Link key={b.id} href={`/branches/${b.id}`} className="card" style={{ padding: 12, display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
                     <Icon e="🏢" size={18} color="var(--gold)" />
                     <div className="u-flex1 fw-6">{b.name}</div>
                     <span className="u-muted">›</span>

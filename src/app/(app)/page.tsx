@@ -23,7 +23,8 @@ import { listMyDocuments, getDocumentsDashboard } from "@/lib/queries/documents"
 import { getBranchOnboarding } from "@/lib/queries/onboarding";
 import { getViewMode } from "@/lib/viewMode";
 import Link from "next/link";
-import TeamTodayCard from "@/components/floor/TeamTodayCard";
+import TeamTodayCard from "@/components/floor/TeamTodayCard";
+
 import ShiftHero from "@/components/attendance/ShiftHero";
 import StatusStrip from "@/components/StatusStrip";
 import Icon from "@/components/Icon";
@@ -146,7 +147,7 @@ export default async function HomePage() {
 
   return (
     <div className="fade-up">
-      {isManager ? <div className="dashboard-page-heading"><div><h1>{t("workspace.dashboard")}</h1><p>{greeting}, {firstName} · {t("roles." + role)}</p></div><Link href={isHQ ? "/overview" : "/ops"} className="btn-secondary">{isHQ ? t("org.title") : t("home.dailyOps")} <Icon e="↗" size={16} /></Link></div> : <div className="profile-pill">
+      {isManager ? <div className="dashboard-page-heading"><div><h1>{t("workspace.dashboard")}</h1><p>{greeting}, {firstName} · {t("roles." + role)}</p></div><Link href={isHQ ? "/my-branches" : "/ops"} className="btn-secondary">{isHQ ? t("org.title") : t("home.dailyOps")} <Icon e="↗" size={16} /></Link></div> : <div className="profile-pill">
         {profile?.avatar_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img className={`avatar${isManager ? " mgr" : ""}`} src={profile.avatar_url} alt="" style={{ objectFit: "cover" }} />
@@ -346,14 +347,14 @@ function DashboardStat({ label, value, href, icon }: { label: string; value: str
 function OwnerDash({ t, data, waste }: { t: Tf; data: OrgOverview | null; waste?: { label: string; value: number }[] }) {
   return <div className="dashboard-layout">
     <div className="dashboard-kpis">
-      <DashboardStat label={t("org.branches")} value={data?.totals.branches ?? "—"} href="/branches" icon="🏢" />
+      <DashboardStat label={t("org.branches")} value={data?.totals.branches ?? "—"} href="/my-branches" icon="🏢" />
       <DashboardStat label={t("org.employees")} value={data?.totals.employees ?? "—"} href="/staff" icon="👥" />
-      <DashboardStat label={t("org.workingNow")} value={data?.totals.workingNow ?? "—"} href="/overview" icon="🕐" />
-      <DashboardStat label={t("org.issues")} value={data?.totals.issues ?? "—"} href="/overview" icon="⚠" />
+      <DashboardStat label={t("org.workingNow")} value={data?.totals.workingNow ?? "—"} href="/my-branches" icon="🕐" />
+      <DashboardStat label={t("org.issues")} value={data?.totals.issues ?? "—"} href="/my-branches" icon="⚠" />
     </div>
     <div className="dashboard-main-grid">
       <section className="dashboard-panel">
-        <div className="dashboard-panel-heading"><h2>{t("home.allBranches")}</h2><Link href="/overview">{t("homeDashboard.reviewAll")} ›</Link></div>
+        <div className="dashboard-panel-heading"><h2>{t("home.allBranches")}</h2><Link href="/my-branches">{t("homeDashboard.reviewAll")} ›</Link></div>
         {data ? <div className="table-scroll" tabIndex={0} role="region" aria-label={t("home.allBranches")}><table className="data-table"><thead><tr><th scope="col">{t("org.colBranch")}</th><th scope="col" className="numeric">{t("org.workingNow")}</th><th scope="col" className="numeric">{t("org.colAttendance")}</th></tr></thead><tbody>{data.ranking.slice(0, 6).map((branch) => <tr key={branch.id}><td><Link href={`/branches/${branch.id}`}>{branch.name}</Link></td><td className="numeric">{branch.workingNow}</td><td className="numeric">{branch.attendanceRate == null ? "—" : `${branch.attendanceRate}%`}</td></tr>)}</tbody></table></div> : <p className="dashboard-muted">{t("homeDashboard.unavailable")}</p>}
       </section>
       <section className="dashboard-panel">

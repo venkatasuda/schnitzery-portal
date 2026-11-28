@@ -34,7 +34,7 @@ export default function BottomNav({ role }: { role: string }) {
   ];
   const ownerItems = [
     { href: "/", label: t("nav.home"), icon: <GridIcon /> },
-    { href: "/branches", label: t("nav.branches"), icon: <BuildingIcon /> },
+    { href: "/my-branches", label: t("nav.branches"), icon: <BuildingIcon /> },
     { href: "/schedule-hub", label: t("nav.schedule"), icon: <CalIcon /> },
     { href: "/inventory", label: t("nav.inventory"), icon: <BoxIcon /> },
     { href: "/profile", label: t("nav.profile"), icon: <UserIcon /> },

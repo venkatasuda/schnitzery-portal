@@ -34,15 +34,16 @@ export default function InventoryNav({ active, currentView, purchasingTab, onNav
     { id: "overview", label: t("inventoryWorkspace.overview"), href: view("overview") },
     { id: "stock", label: t("inventoryWorkspace.stock"), href: "/inventory/counts" },
     { id: "purchasing", label: t("inventoryWorkspace.purchasing"), href: "/inventory/purchasing" },
-    { id: "kitchen", label: s("Kitchen", "Küche"), href: "/inventory/production" },
+    { id: "kitchen", label: s("Kitchen", "Küche"), href: "/inventory/preparation" },
     { id: "movements", label: t("inventoryWorkspace.movements"), href: view("history") },
     { id: "reports", label: t("inventoryWorkspace.reports"), href: "/inventory/insights" },
   ];
   const sections: Record<InventoryArea, [string, string][]> = {
     overview: [],
-    stock: [[s("Stocktakes", "Inventuren"), "/inventory/counts"], [t("inventoryWorkflow.catalogTab"), view("catalog")], [s("Batches & expiry", "Chargen und Ablauf"), "/expiry"]],
-    purchasing: [[t("inventoryOps.orders"), "/inventory/purchasing"], [t("inventoryOps.suppliers"), "/inventory/purchasing?tab=suppliers"], [s("Returns & credits", "Retouren und Gutschriften"), "/inventory/purchasing?tab=returns"], [t("inventoryWorkflow.reorder"), view("forecast")], [t("inv.tabDeliveries"), view("deliveries")], [s("Ingredient prices", "Zutatenpreise"), "/inventory/prices"], [s("Stock alerts", "Bestandswarnungen"), "/stock-alerts"]],
-    kitchen: [[s("Production", "Produktion"), "/inventory/production"], [s("Prep planning", "Vorbereitungsplanung"), "/inventory/preparation"], [s("Recipes & costing", "Rezepte und Kalkulation"), "/inventory/recipes"], [s("Sales consumption", "Verkaufsverbrauch"), "/inventory/consumption"]],
+    // Most-used first (order matters for the task bar; nothing is hidden).
+    stock: [[s("Stocktakes", "Inventuren"), "/inventory/counts"], [s("Batches & expiry", "Chargen und Ablauf"), "/expiry"], [t("inventoryWorkflow.catalogTab"), view("catalog")]],
+    purchasing: [[t("inventoryOps.orders"), "/inventory/purchasing"], [t("inventoryWorkflow.reorder"), view("forecast")], [t("inv.tabDeliveries"), view("deliveries")], [t("inventoryOps.suppliers"), "/inventory/purchasing?tab=suppliers"], [s("Stock alerts", "Bestandswarnungen"), "/stock-alerts"], [s("Ingredient prices", "Zutatenpreise"), "/inventory/prices"], [s("Returns & credits", "Retouren und Gutschriften"), "/inventory/purchasing?tab=returns"]],
+    kitchen: [[s("Prep planning", "Vorbereitungsplanung"), "/inventory/preparation"], [s("Recipes & costing", "Rezepte und Kalkulation"), "/inventory/recipes"], [s("Production", "Produktion"), "/inventory/production"], [s("Sales consumption", "Verkaufsverbrauch"), "/inventory/consumption"]],
     movements: [[t("stockHistory.title"), view("history")], [t("home.transfers"), "/transfers"], [t("home.wasteLog"), "/waste"]],
     reports: [[s("Business insights", "Geschäftsauswertung"), "/inventory/insights"], [t("inventoryWorkflow.reports"), view("analytics")], [t("reconcile.title"), view("reconcile")], [s("Valuation close", "Bestandsabschluss"), "/inventory/valuation"], [s("Batch traceability", "Chargenherkunft"), "/inventory/batch-report"]],
   };

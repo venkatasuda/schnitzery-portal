@@ -29,7 +29,7 @@ export default function BranchDetailPage() {
   }
   useEffect(() => { load(); }, [branchId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const back = <Link href="/branches" className="ui-text-link t-sm">{t("branches.backAll")}</Link>;
+  const back = <Link href="/my-branches" className="ui-text-link t-sm">{t("branches.backAll")}</Link>;
   if (loading) return <CardSkeleton rows={3} />;
   if (error) return <div>{back}<div className="mt-4"><ErrorState message={error} onRetry={load} retryLabel={t("business.retry")} /></div></div>;
 

@@ -6,7 +6,9 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Icon from "@/components/Icon";
 import { CardSkeleton } from "@/components/Skeleton";
-import { PageHeader,  EmptyState, ErrorState, Segmented } from "@/components/ui";
+import Link from "next/link";
+import { PageHeader, EmptyState, ErrorState, Segmented, Stat, StatGrid } from "@/components/ui";
+import { getOrgOverview } from "@/lib/queries/org-overview";
 import { getBranchComparison } from "@/lib/queries/branch-analytics";
 import { useLang } from "@/components/LanguageProvider";
 import { serverText } from "@/lib/i18n/serverMessages";
@@ -16,8 +18,9 @@ import { toast } from "@/components/Toast";
 
 type Row = { id: string; name: string; health: number | null; workingNow: number | null; scheduled: number | null; late: number | null; absent: number | null; laborHours: number | null; toApprove: number | null };
 
-// "All my branches": read-only, one row per branch. Work happens inside a branch,
-// so the only action is "Open", which switches the active branch.
+// "All my branches": the one multi-branch page (merged from /branches and /overview, which now redirect here).
+// Owner totals on top (owners only), one row per branch, then the period comparison. Work happens inside a
+// branch, so the action is "Open", which switches the active branch; the name opens the branch detail.
 export default function MyBranchesPage() {
   const { t, locale } = useLang();
   const router = useRouter();
@@ -26,6 +29,8 @@ export default function MyBranchesPage() {
   const [error, setError] = useState("");
   const [opening, setOpening] = useState<string | null>(null);
   const [period, setPeriod] = useState<"weekly" | "monthly">("weekly");
+  const [org, setOrg] = useState<Awaited<ReturnType<typeof getOrgOverview>> | null>(null);
+  useEffect(() => { getOrgOverview().then(setOrg).catch(() => setOrg(null)); }, []); // owners only; managers just get the table
   const [cmp, setCmp] = useState<{ id: string; name: string; attendancePct: number | null; laborHours: number; laborCost: number; missingWageStaff?: number }[] | null>(null);
   useEffect(() => {
     setCmp(null);
@@ -54,6 +59,26 @@ export default function MyBranchesPage() {
   return (
     <div className="fade-up">
       <PageHeader title={ <><Icon e="🏪" size={22} /> {t("mybr.title")}</> } />
+      {org?.ok && <>
+        <StatGrid label={t("org.title")}>
+          <Stat value={org.totals.branches} label={t("org.branches")} />
+          <Stat value={org.totals.employees} label={t("org.employees")} />
+          <Stat value={org.totals.workingNow} label={t("org.workingNow")} tone="success" />
+          <Stat value={`${org.totals.attended}/${org.totals.scheduled}`} label={t("org.attendanceToday")} tone="action" />
+          <Stat value={org.totals.issues} label={t("org.issues")} tone={org.totals.issues ? "warn" : "default"} />
+          <Stat value={org.expiringDocs} label={t("org.expiringDocs")} tone={org.expiringDocs ? "warn" : "default"} />
+        </StatGrid>
+        <div className="ui-grid-2 mb-4">
+          <Link href="/export" className="card ui-link-card">
+            <span className="ui-stat-label">{t("org.payrollStatus")}</span>
+            <strong className={org.payroll.approved === org.payroll.total ? "tone-success" : "tone-warn"}>{org.payroll.approved}/{org.payroll.total} <span className="ui-muted">{t("org.approved")}</span></strong>
+          </Link>
+          <Link href="/kiosks" className="card ui-link-card">
+            <span className="ui-stat-label">{t("org.systemHealth")}</span>
+            <strong className={org.health.status === "ok" ? "tone-success" : "tone-warn"}>{org.health.status === "ok" ? `✓ ${t("org.healthOk")}` : `${org.health.kiosksOffline} ${t("org.kiosksOffline")}`}</strong>
+          </Link>
+        </div>
+      </>}
       {loading ? <CardSkeleton rows={3} />
         : error ? <ErrorState message={error} onRetry={load} retryLabel={t("business.retry")} />
         : rows.length === 0 ? <EmptyState title={t("mybr.none")} />
@@ -74,7 +99,7 @@ export default function MyBranchesPage() {
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.id}>
-                    <th scope="row" className="u-left">{r.name}</th>
+                    <th scope="row" className="u-left">{org?.ok ? <Link href={`/branches/${r.id}`}>{r.name}</Link> : r.name}</th>
                     <td className={`numeric fw-7 ins-pct ${healthTone(r.health)}`}>{n(r.health)}</td>
                     <td className="numeric">{n(r.workingNow)}</td>
                     <td className="numeric">{n(r.scheduled)}</td>

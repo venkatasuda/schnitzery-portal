@@ -30,10 +30,10 @@ export default function ProductionPage() {
     const seq=++request.current;setLoading(true);setError("");
     try {
       const result=await getInventoryProduction(id);if(seq!==request.current)return false;
-      if(!result.ok){setError(s("Production data could not be loaded. Check branch access and retry.","Produktionsdaten konnten nicht geladen werden. Filialzugriff prüfen und erneut versuchen."));return false;}
+      if(!result.ok){setError(s("Production data could not be loaded.", "Produktionsdaten konnten nicht geladen werden."));return false;}
       setData(result);setForm(result.run?.status==="draft"?fromDraft(result.run.draft):null);setDirty(false);setReviewed(false);setReason("");setReverseReviewed(false);
       const url=new URL(window.location.href);if(id)url.searchParams.set("run",id);else url.searchParams.delete("run");window.history.replaceState(null,"",url);return true;
-    }catch{if(seq===request.current)setError(s("Production data could not be loaded. Please retry.","Produktionsdaten konnten nicht geladen werden. Bitte erneut versuchen."));return false;}
+    }catch{if(seq===request.current)setError(s("Production data could not be loaded.", "Produktionsdaten konnten nicht geladen werden."));return false;}
     finally{if(seq===request.current)setLoading(false);}
   }
   useEffect(()=>{void load(new URLSearchParams(window.location.search).get("run")||undefined);return()=>{request.current++;};},[]);
@@ -42,7 +42,7 @@ export default function ProductionPage() {
   async function start(){if(!data||!(await canLeave()))return;setData({...data,run:null,inputs:[]});setForm(blank());setDirty(true);setReviewed(false);setError("");command.current=null;const url=new URL(window.location.href);url.searchParams.delete("run");window.history.replaceState(null,"",url);}
   async function mutate(action:"production_save"|"production_post"|"production_cancel") {
     if(!data||busy)return;
-    if(action==="production_save"&&(!form||!validProductionDraft(toDraft(form)))){setError(s("Check quantities, dates and duplicate ingredient batches. Blank fields can remain in a draft.","Mengen, Daten und doppelte Zutatenchargen prüfen. Leere Felder dürfen im Entwurf bleiben."));return;}
+    if(action==="production_save"&&(!form||!validProductionDraft(toDraft(form)))){setError(s("Blank fields can stay in a draft.", "Leere Felder dürfen im Entwurf bleiben."));return;}
     if(action!=="production_save"&&(!data.run||data.run.status!=="draft"))return;
     if(action==="production_post"&&(dirty||!reviewed))return;
     if(action==="production_cancel"&&!(await askConfirm({ message: s("Cancel this saved draft? No stock will move.","Diesen gespeicherten Entwurf stornieren? Es wird kein Bestand bewegt.") })))return;
@@ -92,7 +92,7 @@ export default function ProductionPage() {
         <p>{run.draft.note}</p><details><summary>{s("Production record ID","Produktionsbeleg-ID")}</summary>{run.id}</details>
       </Panel>}
       <Panel title={s("Recent production records · latest 40","Letzte Produktionsbelege · letzte 40")}>
-        {!data.runs.length?<p>{s("No production records yet. Start a draft and add real data when ready.","Noch keine Produktionsbelege. Einen Entwurf beginnen und reale Daten später ergänzen.")}</p>:<ul>{data.runs.map(r=><li key={r.id}><button type="button" className="btn-secondary" disabled={busy} onClick={async()=>{if(await canLeave())void load(r.id);}}>{name(r)} · {r.reversed_at?s("Reversed","Storniert"):r.status==="draft"?s("Draft","Entwurf"):r.status==="posted"?s("Posted","Gebucht"):s("Cancelled","Storniert")} · {new Date(r.created_at).toLocaleString(locale==="de"?"de-DE":"en-GB",{timeZone:"Europe/Berlin"})}</button></li>)}</ul>}
+        {!data.runs.length?<p>{s("No production records yet.", "Noch keine Produktionen.")}</p>:<ul>{data.runs.map(r=><li key={r.id}><button type="button" className="btn-secondary" disabled={busy} onClick={async()=>{if(await canLeave())void load(r.id);}}>{name(r)} · {r.reversed_at?s("Reversed","Storniert"):r.status==="draft"?s("Draft","Entwurf"):r.status==="posted"?s("Posted","Gebucht"):s("Cancelled","Storniert")} · {new Date(r.created_at).toLocaleString(locale==="de"?"de-DE":"en-GB",{timeZone:"Europe/Berlin"})}</button></li>)}</ul>}
       </Panel>
     </>}
   </div>;

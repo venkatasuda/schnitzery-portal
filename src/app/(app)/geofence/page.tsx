@@ -148,7 +148,6 @@ export default function GeofencePage() {
       {/* OVERRIDE */}
       <div className="section-label">{t("geo.overrideLabel")}</div>
       <div className="card p-4">
-        <div className="ui-sub">{t("geo.overrideHint")}</div>
         <select aria-label={t("geo.pickStaff")} style={{ ...input, marginBottom: 10 }} value={ovUser} onChange={(e) => setOvUser(e.target.value)}>
           <option value="">{t("geo.pickStaff")}</option>
           {staff.map((s) => <option key={s.id} value={s.id}>{s.full_name}</option>)}
@@ -167,7 +166,6 @@ export default function GeofencePage() {
       {/* RECENT LOCATION FLAGS */}
       <div className="section-label" style={{ marginTop: 26 }}>{t("geo.flagsLabel")}</div>
       <div className="card p-4">
-        <div style={{ fontSize: 12, color: "var(--gray)", marginBottom: flags.length ? 10 : 0 }}>{t("geo.flagsHint")}</div>
         {flags.length === 0 ? (
           <div className="ui-muted-md">{t("geo.noFlags")}</div>
         ) : (

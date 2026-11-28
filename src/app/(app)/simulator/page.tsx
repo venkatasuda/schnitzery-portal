@@ -38,14 +38,13 @@ export default function SimulatorPage() {
   const primeColor = primePct == null ? "var(--gray)" : primePct <= 60 ? "var(--success)" : primePct <= 68 ? "#d4a847" : "var(--danger)";
   const marginColor = marginPct == null ? "var(--gray)" : marginPct >= 25 ? "var(--success)" : marginPct >= 12 ? "#d4a847" : "var(--danger)";
 
-  const Slider = ({ label, val, set, hint }: { label: string; val: number; set: (n: number) => void; hint: string }) => (
+  const Slider = ({ label, val, set }: { label: string; val: number; set: (n: number) => void }) => (
     <div className="mb-5">
       <div className="d-flex jc-sb mb-2">
         <span className="ui-body">{label}</span>
         <span className={`t-sm fw-7 ${val === 0 ? "u-muted" : val > 0 ? "tone-danger" : "tone-success"}`.trim()}>{val > 0 ? "+" : ""}{val}%</span>
       </div>
       <input aria-label={label} type="range" min={-20} max={40} step={1} value={val} onChange={(e) => set(Number(e.target.value))} style={{ width: "100%", accentColor: "var(--gold-ink)" }} />
-      <div className="ui-meta">{hint}</div>
     </div>
   );
 
@@ -92,9 +91,9 @@ export default function SimulatorPage() {
               <div className="card-title u-m0">{t("sim.whatIf")}</div>
               <button className="ui-link-btn" onClick={reset}>{t("sim.reset")}</button>
             </div>
-            <Slider label={t("sim.ingredientCost")} val={food} set={setFood} hint={t("sim.ingredientHint")} />
-            <Slider label={t("sim.laborCost")} val={labor} set={setLabor} hint={t("sim.laborHint")} />
-            <Slider label={t("sim.salesPrice")} val={sales} set={setSales} hint={t("sim.salesHint")} />
+            <Slider label={t("sim.ingredientCost")} val={food} set={setFood} />
+            <Slider label={t("sim.laborCost")} val={labor} set={setLabor} />
+            <Slider label={t("sim.salesPrice")} val={sales} set={setSales} />
           </div>
 
           <div className="t-xs u-muted mt-3 u-center">{t("sim.note")}</div>

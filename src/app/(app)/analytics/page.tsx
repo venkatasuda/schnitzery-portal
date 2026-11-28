@@ -204,7 +204,6 @@ export default function AnalyticsPage() {
       {!loading && data?.ok && (
         <div className="card u-mb-4">
           <div className="card-title mb-h d-flex ai-c gap-2"><Icon e="👥" size={16} /> {t("bana.staffPerf")}</div>
-          <div className="ui-sub">{t("bana.staffPerfHint")}</div>
           {staff.length === 0 ? (
             <div className="ui-empty-msg">{t("bana.noStaffData")}</div>
           ) : (

@@ -149,7 +149,6 @@ export default function PayrollExportPage() {
 
       {showRules && (
         <div className="card d-flex f-col gap-3">
-          <div className="ui-muted">{t("pay.rulesHint")}</div>
           <div className="d-flex gap-4 f-wrap">
             <Field label={t("pay.otDaily")}><input className="form-input ui-input-sm" type="number" min={0} max={24} step="any" value={draft.otDailyHours} onChange={(e) => setDraft({ ...draft, otDailyHours: Number(e.target.value) })} /></Field>
             <Field label={t("pay.nightStart")}><input className="form-input ui-input-sm" type="time" value={draft.nightStart} onChange={(e) => setDraft({ ...draft, nightStart: e.target.value })} /></Field>
@@ -218,7 +217,6 @@ export default function PayrollExportPage() {
           <SickPayChecks rows={rows} frozen={run.status === "approved"} onChanged={load} />
           <DatevExport month={month} rows={rows} approved={run.status === "approved"} />
           <PayslipUpload month={month} people={rows} />
-          <div className="ui-note">{t("pay.overlapNote")}</div>
           <div className="ui-note">{t("pay.ratesNote")}</div>
         </>
       )}

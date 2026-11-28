@@ -8,8 +8,8 @@ import { useLang } from "@/components/LanguageProvider";
 export function navigationGroups(owner: boolean) {
   return [
     { label: "workspace.operations", items: [
-      { href: "/", label: "workspace.dashboard", icon: LayoutDashboard, routes: ["/", "/my-branches", "/targets"] },
-      ...(owner ? [{ href: "/branches", label: "nav.branches", icon: Building2, routes: ["/branches", "/overview"] }] : []),
+      { href: "/", label: "workspace.dashboard", icon: LayoutDashboard, routes: ["/", "/targets", ...(owner ? [] : ["/my-branches"])] },
+      ...(owner ? [{ href: "/my-branches", label: "nav.branches", icon: Building2, routes: ["/my-branches", "/branches", "/overview"] }] : []),
       { href: "/inventory", label: "nav.inventory", icon: Package, routes: ["/inventory", "/stock-alerts", "/waste", "/expiry", "/transfers", "/labels", "/prep", "/shift"] },
       { href: "/ops", label: "home.dailyOps", icon: ClipboardCheck, routes: ["/ops", "/temp", "/checklist-status", "/checklist", "/incidents", "/announcements", "/day-close"] },
     ] },

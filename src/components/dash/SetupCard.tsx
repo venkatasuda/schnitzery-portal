@@ -14,7 +14,6 @@ export default function SetupCard({ steps, t }: { steps: SetupStep[]; t: Tf }) {
         <h2 id="setup-title">{t("setup.title")}</h2>
         <span className="setup-count">{t("setup.progress", { done, total: steps.length })}</span>
       </div>
-      <p className="dashboard-muted">{t("setup.hint")}</p>
       <div className="ins-bar setup-bar" aria-hidden><i className="good" style={{ width: `${Math.round((done / steps.length) * 100)}%` }} /></div>
       <ol className="setup-steps">
         {steps.map((s) => (

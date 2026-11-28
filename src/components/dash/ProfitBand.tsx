@@ -30,9 +30,9 @@ export default function ProfitBand({ profit, leaks, primeTarget, purchaseTarget,
 
   const rows = [
     { key: "waste", label: t("profit.waste"), href: "/waste", value: leaks ? (leaks.waste.complete ? leaks.waste.value : null) : null,
-      sub: leaks ? `${leaks.wasteEntries} ${t("profit.entries")}` : "" , partial: !!leaks && !leaks.waste.complete && leaks.waste.value > 0 ? leaks.waste.value : null },
+      sub: leaks ? `${leaks.wasteEntries} ${t(leaks.wasteEntries === 1 ? "profit.entry" : "profit.entries")}` : "" , partial: !!leaks && !leaks.waste.complete && leaks.waste.value > 0 ? leaks.waste.value : null },
     { key: "price", label: t("profit.priceRises"), href: "/inventory/insights", value: leaks && !leaks.priceUnknown ? leaks.price : null,
-      sub: leaks ? `${leaks.priceItems} ${t("profit.items")}` : "", partial: leaks && leaks.priceUnknown && leaks.price > 0 ? leaks.price : null },
+      sub: leaks ? `${leaks.priceItems} ${t(leaks.priceItems === 1 ? "profit.item" : "profit.items")}` : "", partial: leaks && leaks.priceUnknown && leaks.price > 0 ? leaks.price : null },
     { key: "extra", label: t("profit.extraHours"), href: "/schedule/compare", value: profit.extra?.cost ?? null,
       sub: profit.extra ? `${Math.round(profit.extra.mins / 6) / 10} h` : t("profit.noRoster"), partial: null },
   ];
@@ -68,7 +68,7 @@ export default function ProfitBand({ profit, leaks, primeTarget, purchaseTarget,
         <div className="card profit-leaks">
           <div className="profit-leaks-head">
             <span className="perf-label">{t("profit.leaks")}</span>
-            <strong>{known.length ? `${totalExact ? "" : "≥ "}${money(total)}` : "—"}</strong>
+            <strong>{known.length && (totalExact || total > 0) ? `${totalExact ? "" : "≥ "}${money(total)}` : "—"}</strong>
           </div>
           <ul>
             {rows.map((r) => (

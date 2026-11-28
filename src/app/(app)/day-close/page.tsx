@@ -109,8 +109,7 @@ export default function DayClosePage() {
           <td><input className="form-input" inputMode="decimal" aria-label={`${CHANNEL_LABEL[k]} ${s("sales (€)", "Umsatz (€)")}`} value={chan[k].gross} onChange={(e) => setChan({ ...chan, [k]: { ...chan[k], gross: e.target.value } })} disabled={busy} /></td>
           <td><input className="form-input" inputMode="numeric" aria-label={`${CHANNEL_LABEL[k]} ${s("orders", "Bestellungen")}`} value={chan[k].orders} onChange={(e) => setChan({ ...chan, [k]: { ...chan[k], orders: e.target.value } })} disabled={busy} /></td></tr>)}</tbody>
       </table></div>
-      <p className="t-xs u-muted">{s("From each tablet's daily summary. Leave empty if the platform had no orders.", "Aus der Tagesübersicht des jeweiligen Tablets. Leer lassen, wenn es keine Bestellungen gab.")}
-        {total != null && ` ${s("Day total", "Tagesumsatz")}: ${eur(total)} (${s("till", "Kasse")} ${eur(num(posTotal))} + ${s("delivery", "Lieferdienste")} ${eur(delivery)})`}</p>
+      {total != null && <p className="t-xs u-muted">{`${s("Day total", "Tagesumsatz")}: ${eur(total)} (${s("till", "Kasse")} ${eur(num(posTotal))} + ${s("delivery", "Lieferdienste")} ${eur(delivery)})`}</p>}
     </Panel>}
 
     {data.closed && channelTotal(data.closed.channels) > 0 && <Panel title={s("Delivery platforms", "Lieferdienste")}>

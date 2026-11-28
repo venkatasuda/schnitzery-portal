@@ -132,22 +132,22 @@ export default function ProfilePage() {
           <div className="workspace-grid profile-admin">
           <Link href="/settings" className="feature-card">
             <div className="feature-icon" style={{ background: "linear-gradient(135deg,#555,#777)" }}><Icon e="⚙️" size={22} color="#fff" /></div>
-            <div className="u-flex1"><div className="feature-title">{t("profile.branchSettings")}</div><div className="feature-sub">{t("profile.branchSettingsSub")}</div></div>
+            <div className="u-flex1"><div className="feature-title">{t("profile.branchSettings")}</div></div>
             <span className="feature-chev">›</span>
           </Link>
           <Link href="/export" className="feature-card">
             <div className="feature-icon" style={{ background: "linear-gradient(135deg,#117a65,#16a085)" }}><Icon e="📤" size={22} color="#fff" /></div>
-            <div className="u-flex1"><div className="feature-title">{t("profile.payrollExport")}</div><div className="feature-sub">{t("profile.payrollExportSub")}</div></div>
+            <div className="u-flex1"><div className="feature-title">{t("profile.payrollExport")}</div></div>
             <span className="feature-chev">›</span>
           </Link>
           <Link href="/audit" className="feature-card">
             <div className="feature-icon" style={{ background: "linear-gradient(135deg,#2c3e50,#34495e)" }}><Icon e="🔒" size={22} color="#fff" /></div>
-            <div className="u-flex1"><div className="feature-title">{t("profile.auditLog")}</div><div className="feature-sub">{t("profile.auditLogSub")}</div></div>
+            <div className="u-flex1"><div className="feature-title">{t("profile.auditLog")}</div></div>
             <span className="feature-chev">›</span>
           </Link>
           <Link href="/clock-display" className="feature-card">
             <div className="feature-icon" style={{ background: "linear-gradient(135deg,#1a6b8a,#3498db)" }}><Icon e="📲" size={22} color="#fff" /></div>
-            <div className="u-flex1"><div className="feature-title">{t("sh.clockDisplay")}</div><div className="feature-sub">{t("sh.clockDisplaySub")}</div></div>
+            <div className="u-flex1"><div className="feature-title">{t("sh.clockDisplay")}</div></div>
             <span className="feature-chev">›</span>
           </Link>
           </div>
