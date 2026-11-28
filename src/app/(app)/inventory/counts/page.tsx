@@ -145,6 +145,7 @@ export default function CountSessionsPage() {
             <strong>{fmtDay(data.session.count_date, locale)} · {t(`countSession.${data.session.status}`)}</strong>
             <span className="ui-muted inv-mono">{t("countSession.progress", { counted, total: data.lines.length })} · {t("countSession.revision", { n: data.session.revision })}</span>
           </div>
+          <meter className="count-progress" min={0} max={data.lines.length || 1} value={counted} aria-label={t("countSession.progress", { counted, total: data.lines.length })} />
           {categories.length > 1 && <div className="count-walk" role="group" aria-label={locale === "de" ? "Bereiche" : "Areas"}>
             <button type="button" aria-pressed={!category} onClick={() => setCategory("")}>{locale === "de" ? "Alle" : "All"} <span>{counted}/{data.lines.length}</span></button>
             {categories.map(c => <button type="button" key={c.name} aria-pressed={category === c.name} className={c.done === c.total ? "done" : undefined} onClick={() => setCategory(category === c.name ? "" : c.name)}>{c.name || "—"} <span>{c.done}/{c.total}</span></button>)}

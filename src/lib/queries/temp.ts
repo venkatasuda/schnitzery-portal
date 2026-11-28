@@ -2,6 +2,7 @@
 
 import { getMe } from "@/lib/queries/me";
 import { berlinToday } from "@/lib/time/berlinDate";
+import { tempStreak } from "@/lib/ops/streak";
 
 function isManager(r?: string | null) {
   return ["manager", "branch_owner", "brand_owner", "super_admin"].includes(r || "");
@@ -145,4 +146,19 @@ export async function getTempSummary() {
     breachesToday: breaches,
     openBreaches, openingMissing: missing("opening"), closingMissing: missing("closing"),
   };
+}
+// ── Streak: days in a row with every opening + closing temperature check done (today counts once complete) ──
+export async function getTempStreak() {
+  const { supabase, user, branchId } = await getMe();
+  if (!user) return { ok: false as const, error: "Not logged in." };
+  const today = berlinToday(), from = new Date(Date.parse(today + "T12:00:00Z") - 90 * 864e5).toISOString().slice(0, 10);
+  const [{ data: units, error: uErr }, { data: logs, error: lErr }] = await Promise.all([
+    supabase.from("temp_units").select("id").eq("branch_id", branchId).eq("is_active", true),
+    supabase.from("temp_logs").select("unit_id, work_date, recorded_at, slot").eq("branch_id", branchId).gte("work_date", from).limit(20000),
+  ]);
+  if (uErr || lErr) return { ok: false as const, error: (uErr || lErr)!.message };
+  const active = new Set((units || []).map((u: any) => u.id));
+  const done = new Map<string, Set<string>>();
+  for (const l of logs || []) if (active.has(l.unit_id)) { const s = done.get(l.work_date) ?? new Set<string>(); s.add(`${l.unit_id}|${slotOf(l)}`); done.set(l.work_date, s); }
+  return { ok: true as const, ...tempStreak(done, active.size * 2, today) };
 }

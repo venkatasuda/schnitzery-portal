@@ -1,5 +1,5 @@
-import { expect,it } from "vitest";
-import { batchFlag,validReceiptBatches } from "./batches";
+import { describe,expect,it } from "vitest";
+import { batchFlag,shelfLifeLeftPct,validReceiptBatches } from "./batches";
 it("requires complete quantity allocation and real expiry dates or explicit missing-date reasons",()=>{
  const lot={qty:2,expiry:"2026-11-05",expiry_note:"",lot:"A"};
  expect(validReceiptBatches([lot,{...lot,qty:3,expiry:"2026-11-12",lot:"B"}],5)).toBe(true);
@@ -14,4 +14,15 @@ it("keeps unknown expiry separate from expired, today, soon and later",()=>{
  expect(batchFlag("2026-11-03","2026-11-03").daysToExpiry).toBe(0);
  expect(batchFlag("2026-11-06","2026-11-03").flag).toBe("soon");
  expect(batchFlag("2026-11-07","2026-11-03").flag).toBe("ok");
+});
+
+describe("shelfLifeLeftPct", () => {
+  it("shares the time left between received and expiry", () => {
+    expect(shelfLifeLeftPct("2026-11-01", "2026-11-11", "2026-11-06")).toBe(50);
+    expect(shelfLifeLeftPct("2026-11-01", "2026-11-11", "2026-11-01")).toBe(100);
+  });
+  it("is 0 once expired and null when the expiry is unknown", () => {
+    expect(shelfLifeLeftPct("2026-11-01", "2026-11-05", "2026-11-06")).toBe(0);
+    expect(shelfLifeLeftPct("2026-11-01", null, "2026-11-06")).toBeNull();
+  });
 });

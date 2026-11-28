@@ -17,3 +17,12 @@ export function batchFlag(date:string|null,today:string){
  const daysToExpiry=Math.round((Date.parse(date+"T12:00:00Z")-Date.parse(today+"T12:00:00Z"))/86400000);
  return{daysToExpiry,flag:daysToExpiry<0?"expired" as const:daysToExpiry<=3?"soon" as const:"ok" as const};
 }
+// Share of shelf life left (0–100) from the received date to the expiry date, for the "days left" bar.
+// Unknown expiry → null; expired → 0; a batch received on its expiry day counts as 0 left.
+export function shelfLifeLeftPct(received:string,expiry:string|null,today:string):number|null{
+ if(expiry==null)return null;
+ const day=(d:string)=>Date.parse(d.slice(0,10)+"T12:00:00Z")/86400000;
+ const total=day(expiry)-day(received),left=day(expiry)-day(today);
+ if(!Number.isFinite(total)||!Number.isFinite(left)||left<=0)return 0;
+ return total<=0?100:Math.max(0,Math.min(100,Math.round(left/total*100)));
+}

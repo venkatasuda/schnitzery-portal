@@ -1,8 +1,9 @@
 "use server";
 
 import { getMe } from "@/lib/queries/me";
+import { leaveCoverageGaps, type CoverageGap, type RosterWeek } from "@/lib/roster/leaveCoverage";
 import { createClient } from "@/lib/supabase/server";
-import { berlinToday } from "@/lib/time/berlinDate";
+import { berlinToday, addDays, mondayOfDate } from "@/lib/time/berlinDate";
 import { sendPushToUser } from "@/lib/push/delivery";
 import { availCovers } from "@/lib/roster/smart";
 import { workTeams } from "@/lib/roster/teams";
@@ -174,7 +175,21 @@ export async function getPendingApprovals() {
     .eq("status", "pending")
     .order("created_at", { ascending: false });
 
-  return { ok: true, leave: leave || [], swaps: swaps || [] };
+  // Staffing check per request: shifts the person is rostered on that would be left with < 2 colleagues.
+  const pending = (leave || []).filter((l: any) => l.from_date && l.to_date && l.user_id);
+  const gaps: Record<string, CoverageGap[]> = {};
+  if (pending.length) {
+    const from = pending.reduce((m: string, l: any) => (l.from_date < m ? l.from_date : m), pending[0].from_date);
+    const to = pending.reduce((m: string, l: any) => (l.to_date > m ? l.to_date : m), pending[0].to_date);
+    const last = to < addDays(from, 62) ? to : addDays(from, 62); // ponytail: checks the first 9 weeks of a long request
+    const [{ data: rosters }, { data: away }] = await Promise.all([
+      supabase.from("weekly_roster").select("week_start, roster_data").eq("branch_id", branchId).gte("week_start", mondayOfDate(from)).lte("week_start", last),
+      supabase.from("leave_requests").select("user_id, from_date, to_date").eq("branch_id", branchId).eq("status", "approved").lte("from_date", last).gte("to_date", from),
+    ]);
+    const approved = (away || []).map((l: any) => ({ user_id: l.user_id, from: l.from_date, to: l.to_date }));
+    for (const l of pending) gaps[l.id] = leaveCoverageGaps({ user_id: l.user_id, from: l.from_date, to: l.to_date }, (rosters || []) as RosterWeek[], approved);
+  }
+  return { ok: true, leave: (leave || []).map((l: any) => ({ ...l, gaps: gaps[l.id] || [] })), swaps: swaps || [] };
 }
 
 // ── MANAGER: decide a leave request ──

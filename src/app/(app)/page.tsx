@@ -12,6 +12,7 @@ import OwnerCockpit from "@/components/dash/OwnerCockpit";
 import DashSection from "@/components/dash/DashSection";
 import { ForecastPanel, HealthPanel, type Insights } from "@/components/dash/OwnerInsights";
 import PerformanceBand from "@/components/dash/PerformanceBand";
+import TempStreak from "@/components/dash/TempStreak";
 import ProfitBand, { type Leaks } from "@/components/dash/ProfitBand";
 import ChannelSplit from "@/components/dash/ChannelSplit";
 import { getInventoryInsights } from "@/lib/queries/inventory-insights";
@@ -293,6 +294,7 @@ function ManagerDash({ part, ops, live, ot, sched, clockedIn, onBreak, owner = f
     const setupDone = setup ? setup.filter((x) => x.done).length : 0;
     return <>
       <DashSection id="routine" title={t("perf.routine")} hint={h?.score != null ? `${h.score}% · ${t("insights.last7")}` : undefined}>
+        <TempStreak locale={locale} />
         {insights ? <HealthPanel data={insights} t={t} locale={locale} /> : <p className="dashboard-muted">{t("homeDashboard.unavailable")}</p>}
         <div className="dashboard-section-footer"><span>{t("home.dailyChecklist")}</span><Link href={owner ? "/checklist-status" : "/checklist"}>{ops && ops.checklistTotal > 0 ? `${ops.checklistDone} / ${ops.checklistTotal}` : "—"} ›</Link></div>
       </DashSection>

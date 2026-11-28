@@ -14,7 +14,7 @@ import { useLang } from "@/components/LanguageProvider";
 import Icon from "@/components/Icon";
 
 type Kind = "leave" | "swap" | "attendance" | "correction";
-type Item = { kind: Kind; id: string; icon: string; name: string; detail: string; note?: boolean; single?: boolean }; // single: never in "Approve all"
+type Item = { kind: Kind; id: string; icon: string; name: string; detail: string; note?: boolean; single?: boolean; gaps?: { date: string; team: string; shift: string; left: number }[] }; // single: never in "Approve all"; gaps: short-staffed shifts if approved
 type Filter = "all" | Kind;
 
 const fmtH = (m: number | null | undefined) => `${Math.floor((m || 0) / 60)}h ${String((m || 0) % 60).padStart(2, "0")}m`;
@@ -55,7 +55,7 @@ export default function ApprovalsClient({ initial = null }: { initial?: Raw | nu
     for (const l of (pa.ok && pa.leave) || []) {
       const lt = (l as any).leave_type ?? "vacation", de = locale === "de";
       const typeName = ({ vacation: t("approvals.timeOff"), sick: de ? "Krank" : "Sick leave", unpaid: de ? "Unbezahlt" : "Unpaid leave", special: de ? "Sonderurlaub" : "Special leave" } as Record<string, string>)[lt] ?? t("approvals.timeOff");
-      out.push({ kind: "leave", id: l.id, icon: lt === "sick" ? "🤒" : "🌴", name: (l as any).users?.full_name || t("approvals.someone"), detail: `${typeName} · ${fmtD(l.from_date)} → ${fmtD(l.to_date)}${l.reason ? ` · ${l.reason}` : ""}`, note: !!(l as any).sick_note_url });
+      out.push({ kind: "leave", id: l.id, icon: lt === "sick" ? "🤒" : "🌴", name: (l as any).users?.full_name || t("approvals.someone"), detail: `${typeName} · ${fmtD(l.from_date)} → ${fmtD(l.to_date)}${l.reason ? ` · ${l.reason}` : ""}`, note: !!(l as any).sick_note_url , gaps: (l as any).gaps ?? [], single: ((l as any).gaps ?? []).length > 0});
     }
     for (const s of (pa.ok && pa.swaps) || []) {
       const other = (s as any).other?.full_name;
@@ -160,6 +160,7 @@ export default function ApprovalsClient({ initial = null }: { initial?: Raw | nu
               <div key={item.kind + item.id} className="approval-row">
                 <Icon e={item.icon} size={20} />
                 <div className="approval-detail"><strong>{item.name}</strong><p>{item.detail}</p>
+                  {!!item.gaps?.length && <p className="tone-warn t-sm" role="note">⚠ {locale === "de" ? "Bei Freigabe knapp besetzt" : "Short-staffed if approved"}: {item.gaps.slice(0, 3).map((g) => `${fmtD(g.date)} ${g.team} ${g.shift} (${g.left === 0 ? (locale === "de" ? "niemand übrig" : "nobody left") : (locale === "de" ? "nur 1 übrig" : "only 1 left")})`).join(" · ")}{item.gaps.length > 3 ? ` +${item.gaps.length - 3}` : ""}</p>}
                   {item.note && <button type="button" className="ui-link-btn" onClick={async () => { const r = await getSickNoteUrl(item.id); if (r.ok && r.url) window.open(r.url, "_blank", "noopener"); else setError(r.error ?? "—"); }}>{locale === "de" ? "Krankmeldung ansehen" : "View sick note"}</button>}</div>
                 <div className="approval-actions">
                   <button className="workspace-button primary" onClick={() => decide(item, true)} disabled={!!busyId} aria-label={`${t("ahub.approve")} ${item.name}`}>{busy ? "…" : t("ahub.approve")}</button>

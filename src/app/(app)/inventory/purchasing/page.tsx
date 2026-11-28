@@ -5,6 +5,7 @@ import { askConfirm } from "@/components/ConfirmDialog";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {useSearchParams} from "next/navigation";
+import OrderSteps from "@/components/inventory/OrderSteps";
 import InventoryNav from "@/components/InventoryNav";
 import NativeDialog from "@/components/NativeDialog";
 import Suppliers from "@/components/inventory/Suppliers";
@@ -74,7 +75,7 @@ export default function PurchasingPage(){
   {loading?<p role="status">{t("common.loading")}</p>:data&&<>
    {tab==="returns"?<SupplierReturns/>:tab==="suppliers"?<Panel><Suppliers branch={data.branch.id} suppliers={data.suppliers} onSaved={()=>load(data.order?.id)}/></Panel>:data.order?<>
     <button className="btn-secondary" onClick={()=>load()}>{t("inventoryOps.backOrders")}</button>
-    <Panel title={`${data.order.reference} · ${t(`inventoryOps.state_${data.order.status}`)}`}>
+    <Panel title={`${data.order.reference} · ${t(`inventoryOps.state_${data.order.status}`)}`}><OrderSteps status={data.order.status} locale={locale}/>
      <p><strong>{data.order.supplier_name}</strong> · {data.order.supplier_email||"—"}</p>
      {data.order.expected_date&&<p>{t("inventoryOps.expected")}: {fmtDay(data.order.expected_date,locale)}</p>}
      <p>{data.order.note}</p><p className="ui-figure-lg">{total.complete?"":"≥ "}{money(total.value??0)}</p>{!total.complete&&<p className="tone-warn">{t("orderDraft.missingPrices",{n:total.missingPrices})}</p>}
