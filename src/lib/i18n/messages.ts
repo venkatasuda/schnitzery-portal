@@ -225,7 +225,7 @@ export const messages = {
       taskPlaceholder: "e.g. Check fridge temps", taskAdded: "Task added", failAdd: "Failed to add.",
       kindCheck: "Yes / No", kindNumber: "Reading", readingPlaceholder: "Reading",
       statusTitle: "Checklist Status", statusSub: "What's done — for the record",
-      notDone: "Not done", by: "by", pickDate: "Date", noTasksDate: "No tasks recorded for this day.",
+      notDone: "Not done", by: "by", pickDate: "Date", noTasksDate: "Nobody has opened the checklist for this day yet. Planned tasks count as open.",
       history: "History", historySub: "Recent days — tap to view", allDone: "All done",
     },
     directory: {
@@ -784,7 +784,7 @@ export const messages = {
       sched: "Scheduled", actual: "Actual",
     },
     notif: {
-      title: "Notifications", loading: "Loading…", caughtUp: "You're all caught up",
+      title: "Notifications", loading: "Loading…", pushOffer: "Get these on your phone too", pushTurnOn: "Turn on", caughtUp: "You're all caught up",
       markAllRead: "Mark all read",
       docPending: "Document to review", docApproved: "Document approved", docRejected: "Document rejected",
       approvalsWaiting: "{n} approvals waiting", openIncidents: "{n} open incidents",
@@ -1135,7 +1135,7 @@ export const messages = {
       taskPlaceholder: "z. B. Kühlschranktemperatur prüfen", taskAdded: "Aufgabe hinzugefügt", failAdd: "Hinzufügen fehlgeschlagen.",
       kindCheck: "Ja / Nein", kindNumber: "Ablesung", readingPlaceholder: "Wert",
       statusTitle: "Checklisten-Status", statusSub: "Was erledigt ist – für die Aufzeichnung",
-      notDone: "Offen", by: "von", pickDate: "Datum", noTasksDate: "Für diesen Tag sind keine Aufgaben erfasst.",
+      notDone: "Offen", by: "von", pickDate: "Datum", noTasksDate: "Die Checkliste für diesen Tag wurde noch nicht geöffnet. Geplante Aufgaben zählen als offen.",
       history: "Verlauf", historySub: "Letzte Tage – zum Ansehen tippen", allDone: "Alles erledigt",
     },
     directory: {
@@ -1694,7 +1694,7 @@ export const messages = {
       sched: "Geplant", actual: "Ist",
     },
     notif: {
-      title: "Benachrichtigungen", loading: "Wird geladen…", caughtUp: "Alles erledigt",
+      title: "Benachrichtigungen", loading: "Wird geladen…", pushOffer: "Auch aufs Handy bekommen", pushTurnOn: "Einschalten", caughtUp: "Alles erledigt",
       markAllRead: "Alle als gelesen markieren",
       docPending: "Dokument prüfen", docApproved: "Dokument genehmigt", docRejected: "Dokument abgelehnt",
       approvalsWaiting: "{n} Genehmigungen ausstehend", openIncidents: "{n} offene Vorfälle",

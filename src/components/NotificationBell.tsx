@@ -7,6 +7,7 @@ import { pushText, type WeeklyPayload } from "@/lib/owner/weeklySummary";
 import Icon from "@/components/Icon";
 import { getManagerAlerts } from "@/lib/queries/alerts";
 import { getMyNotifications, markAllNotificationsRead } from "@/lib/queries/notifications";
+import { currentPushState, subscribeToPush } from "@/lib/push/client";
 
 const DOC_TYPE_KEYS = ["id_card", "tax_id", "contract", "health_certificate", "visa", "work_permit", "training_certificate", "certificate", "other"];
 
@@ -113,6 +114,15 @@ export default function NotificationBell() {
 
   const hasAny = notes.length > 0 || ops.length > 0;
 
+  // "Turn on push" line: only when this device supports push and it is simply off (not blocked).
+  const [push, setPush] = useState<"off" | "busy" | null>(null);
+  useEffect(() => { if (open) currentPushState().then((s) => setPush(s === "unsubscribed" ? "off" : null)).catch(() => setPush(null)); }, [open]);
+  async function turnOnPush() {
+    setPush("busy");
+    const r = await subscribeToPush().catch(() => ({ ok: false }));
+    setPush(r.ok ? null : "off");
+  }
+
   return (
     <div className="u-relative" ref={ref}>
       <button type="button" onClick={openMenu} className="theme-btn u-relative" aria-label={t("notif.title")} aria-expanded={open} aria-controls={open ? "portal-notifications" : undefined}>
@@ -129,6 +139,7 @@ export default function NotificationBell() {
           <div style={{ padding: "12px 14px", borderBottom: "1px solid var(--border)", fontSize: 13, fontWeight: 700, color: "var(--white)" }}>
             {t("notif.title")}{total > 0 ? ` · ${total}` : ""}
           </div>
+          {push && <div className="notif-push"><span>{t("notif.pushOffer")}</span><button type="button" className="btn-secondary ui-btn-sm" disabled={push === "busy"} onClick={() => void turnOnPush()}>{push === "busy" ? "…" : t("notif.pushTurnOn")}</button></div>}
 
           {!loaded ? (
             <div style={{ padding: 22, textAlign: "center", color: "var(--gray)", fontSize: 13 }}>{t("notif.loading")}</div>

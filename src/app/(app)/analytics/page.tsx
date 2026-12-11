@@ -1,5 +1,6 @@
 "use client";
 
+import SalesCalendar from "@/components/dash/SalesCalendar";
 import { serverText } from "@/lib/i18n/serverMessages";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useLang } from "@/components/LanguageProvider";
@@ -120,6 +121,7 @@ export default function AnalyticsPage() {
       {error && <div className="business-note" role="alert">{error}<button className="btn-secondary" onClick={load}>{t("business.retry")}</button></div>}
       {view === "business" && loading && <div role="status" aria-label={t("common.loading")}><StatsSkeleton count={4} /><Skeleton height={210} radius={12} /></div>}
       {view === "business" && !loading && data?.ok && <BusinessOverview data={data} />}
+      {view === "business" && <SalesCalendar locale={locale} />}
       <div hidden={view !== "workforce"} className="workforce-report">
       {loading ? (
         <div className="mt-4"><StatsSkeleton count={4} /><div className="mb-3" /><Skeleton height={210} radius={14} /></div>

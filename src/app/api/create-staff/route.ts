@@ -44,6 +44,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Managers only." }, { status: 403 });
   }
 
+  // Every staff account needs a branch (no orphan accounts that can log in but see nothing).
+  if (!meBranch) return NextResponse.json({ ok: false, error: "Choose a branch at the top first." }, { status: 400 });
+
   // 2. Parse and validate the form data
   let body: any;
   try { body = await request.json(); } catch { return NextResponse.json({ ok: false, error: "Bad request." }, { status: 400 }); }

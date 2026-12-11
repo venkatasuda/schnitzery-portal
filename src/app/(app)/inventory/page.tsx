@@ -258,7 +258,9 @@ export default function InventoryPage() {
       {tab === "count" && <p className="row-actions"><Link href="/inventory/purchasing?receive=1">{locale === "de" ? "Lieferung annehmen" : "Receive goods"} →</Link></p>}
 
 
-      {loading ? <CardSkeleton rows={4} /> : loadError ? null : (
+      {/* Catalog loads its own data, so it starts at once instead of after the inventory overview has loaded. */}
+      {tab === "catalog" && <Products onChanged={()=>load(true)} />}
+      {loading ? (tab === "catalog" ? null : <CardSkeleton rows={4} />) : loadError ? null : (
         <>
           {tab === "overview" && <>
             {products.length === 0 ? <EmptyState title={locale === "de" ? "Produktkatalog für diese Filiale einrichten" : "Set up this branch’s product catalogue"}
@@ -286,7 +288,6 @@ export default function InventoryPage() {
           {tab === "history" && <StockHistory />}
           {tab === "reconcile" && <Reconciliation />}
           {/* ============ COUNT ============ */}
-          {tab === "catalog" && <Products onChanged={()=>load(true)} />}
           {tab === "count" && (
             <>
               {showScan && <ScanToCount branchId={context?.branch.id} products={products} onClose={() => setShowScan(false)} onSaved={() => load(true)} />}

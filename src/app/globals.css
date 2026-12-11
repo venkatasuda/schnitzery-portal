@@ -1767,3 +1767,22 @@ body.has-cookie-notice { padding-bottom: 120px; }
 .order-steps li { flex: 1 1 110px; padding: var(--space-2) 0 0; border-top: 3px solid var(--border); font-size: var(--text-xs); color: var(--text-muted); }
 .order-steps li.is-done { border-top-color: var(--success); color: var(--text); }
 .order-steps li.is-now { border-top-color: var(--action); color: var(--text); font-weight: 700; }
+.notif-push { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: var(--text-sm); }
+
+/* Reports → Sales calendar (src/components/dash/SalesCalendar.tsx) */
+.sales-cal-grid { display: flex; gap: 3px; overflow-x: auto; padding-bottom: var(--space-1); }
+.sales-cal-days, .sales-cal-col { display: grid; grid-template-rows: repeat(7, 12px); gap: 3px; }
+.sales-cal-days span { font-size: 10px; line-height: 12px; color: var(--text-muted); padding-right: 4px; }
+.sales-cal-cell { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--surface-2); }
+.sales-cal-cell.l1 { background: color-mix(in srgb, var(--action) 25%, var(--surface-2)); }
+.sales-cal-cell.l2 { background: color-mix(in srgb, var(--action) 50%, var(--surface-2)); }
+.sales-cal-cell.l3 { background: color-mix(in srgb, var(--action) 75%, var(--surface-2)); }
+.sales-cal-cell.l4 { background: var(--action); }
+.sales-cal-cell.is-future { background: transparent; }
+.sales-cal-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin: var(--space-2) 0 0; font-size: var(--text-sm); }
+.sales-cal-legend { display: inline-flex; align-items: center; gap: 3px; color: var(--text-muted); font-size: var(--text-xs); }
+button.perf-tile { font: inherit; text-align: left; cursor: pointer; }
+.perf-detail th { font-weight: 500; }
+/* Undo bar after a reversible stock action (Batches & expiry). */
+.undo-bar { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1000; display: flex; align-items: center; gap: var(--space-3); max-width: calc(100vw - 32px); padding: 10px 12px 10px 16px; border-radius: 999px; background: var(--text); color: var(--surface); box-shadow: var(--shadow); font-size: var(--text-sm); }
+.undo-bar button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--action); color: var(--on-action); font-weight: 700; cursor: pointer; }

@@ -5,7 +5,7 @@ import { figure, missingSalesDays, pctOf, spendFigure } from "@/lib/analytics/co
 
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
-import { monthRange, isCalendarDate, berlinToday } from "@/lib/time/berlinDate";
+import { monthRange, isCalendarDate, berlinToday, mondayOfDate } from "@/lib/time/berlinDate";
 import { shiftMinutes, payForMinutes } from "@/lib/pay/calculations";
 import { wageMapForBranches, setWage } from "@/lib/pay/wages";
 import { wageIssue, nextMinimumWage, MINIMUM_WAGE } from "@/lib/pay/legal";
@@ -342,4 +342,15 @@ export async function getMonthlySummary(month?: string) {
     hasSales: monthSales > 0, hasFood: spend.complete,
     coverage, complete: coverage.sales.complete && coverage.labor.complete && coverage.spend.complete,
   };
+}
+
+// ── Sales calendar (Reports): daily sales of the last 26 weeks for the heatmap (src/lib/sales/heatmap.ts) ──
+export async function getSalesCalendar() {
+  const { supabase, user, role, branchId } = await getMgr();
+  if (!user) return { ok: false as const, error: "Not logged in." };
+  if (!isManager(role)) return { ok: false as const, error: "Managers only." };
+  const today = berlinToday(), from = mondayOfDate(today, -25);
+  const { data, error } = await readAll(supabase.from("daily_sales").select("sale_date, amount").eq("branch_id", branchId).gte("sale_date", from).lte("sale_date", today).order("id"));
+  if (error) return { ok: false as const, error: error.message };
+  return { ok: true as const, today, rows: (data || []) as { sale_date: string; amount: number | null }[] };
 }

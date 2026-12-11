@@ -93,7 +93,7 @@ export async function consumeBatch(id:string,command:string,action:"used"|"disca
 export async function getBatchHistory(id:string){
  if(!uuid(id))return{ok:false as const,events:[]};
  const {supabase,user,branchId}=await getMe();if(!user||!branchId)return{ok:false as const,events:[]};
- const r=await readAll(supabase.from("stock_batch_actions").select("id,action,qty,note,actor_id,recorded_at").eq("branch_id",branchId).eq("batch_id",id).order("recorded_at",{ascending:false}).order("id"));
+ const r=await readAll(supabase.from("stock_batch_actions").select("id,action,qty,note,actor_id,recorded_at,undone_at").eq("branch_id",branchId).eq("batch_id",id).order("recorded_at",{ascending:false}).order("id"));
  return{ok:!r.error,events:r.data??[]};
 }
 export async function resolveBatchExpiry(id:string,command:string,expiry:string,note:string){
@@ -121,4 +121,11 @@ export async function discardBatch(id: string) {
   const { error } = await supabase.rpc("discard_batch_atomic", { p_id: id });
   if (error) return { ok: false, error: error.message };
   return { ok: true };
+}
+// Undo a use / waste entry right after recording it (own action, 2 minutes; migration 20261211090000).
+export async function undoBatchAction(actionId:string){
+ if(!uuid(actionId))return{ok:false,error:"Undo time has passed."};
+ const {supabase,user,branchId}=await getMe();if(!user||!branchId)return{ok:false,error:"Batch access denied."};
+ const {error}=await supabase.rpc("undo_stock_batch_action" as never,{p_branch:branchId,p_action:actionId} as never);
+ return error?{ok:false,error:/time has passed/i.test(error.message)?"Undo time has passed.":"The batch changed since. Reload."}:{ok:true};
 }

@@ -34,6 +34,7 @@ export default function StaffPage() {
   const contractLabel = (k: string) => (CONTRACTS.includes(k) ? t("contracts." + k) : k);
   const statusLabel = (k: string) => (["active", "inactive"].includes(k) ? t("status." + k) : k);
   const [staff, setStaff] = useState<any[]>([]);
+  const [teamFilter, setTeamFilter] = useState("");
   const [loading, setLoading] = useState(true);
   const [denied, setDenied] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -191,7 +192,7 @@ export default function StaffPage() {
   const activeStaff = staff.filter((p) => (p.status || "active") === "active");
   const formerStaff = staff.filter((p) => (p.status || "active") !== "active");
   const query = search.trim().toLocaleLowerCase();
-  const visible = loading || loadError ? [] : (filter === "active" ? activeStaff : formerStaff).filter(p =>
+  const visible = loading || loadError ? [] : (filter === "active" ? activeStaff : formerStaff).filter(p => (!teamFilter || p.team === teamFilter) &&
     [p.full_name, p.employee_code, p.team, teamLabel(p.team || "")].some(value => String(value || "").toLocaleLowerCase().includes(query)));
 
   if (denied) return <div className="card ui-denied">{t("common.managersOnly")}</div>;
@@ -261,6 +262,14 @@ export default function StaffPage() {
           <input type="search" className="form-input" aria-label={t("staff.search")} placeholder={t("staff.search")} value={search} onChange={e => { setSearch(e.target.value); setConfirmRemoveId(null); }} />
           <FilterBtn active={filter === "active"} onClick={() => { setFilter("active"); setConfirmRemoveId(null); }}>{t("staff.filterActive")} ({activeStaff.length})</FilterBtn>
           <FilterBtn active={filter === "former"} onClick={() => { setFilter("former"); setConfirmRemoveId(null); }}>{t("staff.filterFormer")} ({formerStaff.length})</FilterBtn>
+        </div>
+      )}
+      {!loading && !loadError && (
+        <div className="ui-segmented batch-chips" role="group" aria-label={t("staff.team")}>
+          {["", ...TEAMS].map((tm) => {
+            const n = (filter === "active" ? activeStaff : formerStaff).filter((p) => !tm || p.team === tm).length;
+            return (!tm || n > 0) && <button type="button" key={tm || "all"} aria-pressed={teamFilter === tm} onClick={() => setTeamFilter(tm)}>{tm ? teamLabel(tm) : (locale === "de" ? "Alle Teams" : "All teams")}<span className="batch-chip-n">{n}</span></button>;
+          })}
         </div>
       )}
 

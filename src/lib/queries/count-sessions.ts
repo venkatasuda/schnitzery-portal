@@ -18,28 +18,23 @@ export async function getCountSessions(selected?: string) {
   const ctx = await scope();
   if (!ctx) return { ok: false as const, error: "access" };
   if (selected && !uuid(selected)) return { ok: false as const, error: "invalid" };
-  const [branch, recent, open] = await Promise.all([
+  // Speed: everything that only needs the branch loads in one round (was four rounds after each other).
+  const [branch, recent, open, picked, products, packRows] = await Promise.all([
     ctx.db.from("branches").select("id,name").eq("id", ctx.branch).single(),
     ctx.db.from("inventory_count_sessions").select("*").eq("branch_id", ctx.branch).order("created_at", { ascending: false }).limit(20),
     ctx.db.from("inventory_count_sessions").select("*").eq("branch_id", ctx.branch).eq("status", "draft").maybeSingle(),
+    selected ? ctx.db.from("inventory_count_sessions").select("*").eq("id", selected).eq("branch_id", ctx.branch).single() : Promise.resolve(null),
+    readAll(ctx.db.from("inventory_master").select("id,product,category,unit").eq("branch_id", ctx.branch).order("id")),
+    readAll(ctx.db.from("inventory_purchase_packs").select("product_id,label,base_qty").eq("branch_id", ctx.branch).order("created_at", { ascending: false }).order("id")),
   ]);
-  if (branch.error || recent.error || open.error) return { ok: false as const, error: "load" };
+  if (branch.error || recent.error || open.error || picked?.error) return { ok: false as const, error: "load" };
   // Only an open draft opens by itself; finished or cancelled counts open from the Recent list.
-  let session = (open.data ?? null) as CountSession | null;
-  if (selected) {
-    const result = await ctx.db.from("inventory_count_sessions").select("*").eq("id", selected).eq("branch_id", ctx.branch).single();
-    if (result.error) return { ok: false as const, error: "load" };
-    session = result.data as CountSession;
-  }
+  const session = (picked ? picked.data : open.data ?? null) as CountSession | null;
   const lines = session ? await readAll(ctx.db.from("inventory_count_lines").select("id,product,category,unit,target,quantity").eq("session_id", session.id).order("category").order("product").order("id")) : { data: [], error: null };
   if (lines.error) return { ok: false as const, error: "load" };
   // Pack sizes per line (e.g. "5 kg crate" = 5) for counting in packs. Only for an open draft.
   const packs: Record<string, CountPack[]> = {};
   if (session?.status === "draft" && lines.data?.length) {
-    const [products, packRows] = await Promise.all([
-      readAll(ctx.db.from("inventory_master").select("id,product,category,unit").eq("branch_id", ctx.branch).order("id")),
-      readAll(ctx.db.from("inventory_purchase_packs").select("product_id,label,base_qty").eq("branch_id", ctx.branch).order("created_at", { ascending: false }).order("id")),
-    ]);
     if (products.error || packRows.error) return { ok: false as const, error: "load" };
     const byProduct = new Map<string, CountPack[]>();
     for (const p of packRows.data ?? []) {
