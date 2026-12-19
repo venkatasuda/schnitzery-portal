@@ -5,6 +5,7 @@ import { useState, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { setAvatarUrl } from "@/lib/queries/documents";
 import { toast } from "@/components/Toast";
+import Icon from "@/components/Icon";
 
 // Shows the user's avatar (uploaded photo or initials) with a small camera
 // button to pick + upload a new image to the 'avatars' storage bucket.
@@ -55,7 +56,7 @@ export default function AvatarUpload({ currentUrl, name, isManager }: { currentU
         aria-label={t("misc.changePhoto")}
         style={{ position: "absolute", bottom: -2, right: -2, width: 24, height: 24, borderRadius: "50%", background: "var(--action)", border: "2px solid var(--dark)", color: "var(--on-action)", fontSize: 11, cursor: busy ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1 }}
       >
-        {busy ? "…" : "📷"}
+        {busy ? "…" : <Icon e="📷" size={16} />}
       </button>
       <input ref={inputRef} type="file" accept="image/*" onChange={onPick} style={{ display: "none" }} />
     </div>

@@ -11,7 +11,7 @@ import {
   Stethoscope, Briefcase, Scroll, GraduationCap, DoorOpen, LogOut, HelpCircle, Target,
   Inbox, Radio, Hourglass, Square, Printer, ThumbsUp, Phone, MessageSquare, Mail,
   Lightbulb, Salad, Circle, ArrowRight, ArrowLeft, ArrowUpRight, ArrowLeftRight, ChevronRight,
-  Thermometer, Trash2, Bug, Zap, Flame,
+  Thermometer, Trash2, Bug, Zap, Flame, Tag, Store, Plug, Truck, SlidersHorizontal, HeartPulse, KeyRound, LockOpen, FlaskConical, UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
 
@@ -50,6 +50,8 @@ const MAP: Record<string, LucideIcon> = {
   "❓": HelpCircle, "🎯": Target, "📡": Radio, "👍": ThumbsUp,
   "📞": Phone, "💬": MessageSquare, "✉": Mail, "💡": Lightbulb, "📋": FileCheck,
   "🟢": Circle, "🔴": Circle, "⚪": Circle,
+  "🏷": Tag, "🏪": Store, "🔌": Plug, "🚚": Truck, "🎛": SlidersHorizontal, "🤒": HeartPulse, "🔑": KeyRound, "🔓": LockOpen,
+  "🕒": Clock, "🧪": FlaskConical, "🍽": UtensilsCrossed,
   "→": ArrowRight, "←": ArrowLeft, "↗": ArrowUpRight, "↔": ArrowLeftRight, "›": ChevronRight,
 };
 

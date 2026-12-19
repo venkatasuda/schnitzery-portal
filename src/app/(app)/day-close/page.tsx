@@ -12,6 +12,7 @@ import { formatEur } from "@/lib/format";
 import { addDays } from "@/lib/inventory/prep-list";
 import { getDayClose, closeDay, type DaySnapshot } from "@/lib/queries/day-close";
 import { CHANNELS, CHANNEL_LABEL, channelTotal, type Channel, type ChannelSales } from "@/lib/sales/channels";
+import Icon from "@/components/Icon";
 
 type Data = Extract<Awaited<ReturnType<typeof getDayClose>>, { ok: true }>;
 const num = (v: string) => (v.trim() === "" ? null : Number(v.replace(",", ".")));
@@ -120,7 +121,7 @@ export default function DayClosePage() {
 
     <Panel title={s("Checks", "Prüfungen")}>
       <ul className="checklist-list">{checks.map((c) => <li key={c.key} className="checklist-item day-close-row">
-        <span aria-hidden="true">{c.ok ? "✅" : "⚠️"}</span>
+        <Icon e={c.ok ? "✅" : "⚠"} size={16} color={c.ok ? "var(--success)" : "var(--warn)"} />
         <div className="u-grow"><strong>{c.label}</strong> <span className={c.ok ? "u-muted" : undefined}>{c.value}</span>
           {!c.ok && !data.closed && <input className="form-input" maxLength={300} placeholder={s("Reason (required)", "Grund (erforderlich)")} aria-label={`${s("Reason", "Grund")}: ${c.label}`} value={reasons[c.key] ?? ""} onChange={(e) => setReasons({ ...reasons, [c.key]: e.target.value })} disabled={busy} />}
           {data.closed?.reasons[c.key] && <div className="t-xs u-muted">{s("Reason", "Grund")}: {data.closed.reasons[c.key]}</div>}
@@ -132,7 +133,7 @@ export default function DayClosePage() {
     {!data.closed && <>
       <Field label={s("Note (optional)", "Notiz (optional)")}><input className="form-input" maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} disabled={busy} /></Field>
       <div className="row-actions"><button className="btn-gold" disabled={busy || missingReason} onClick={() => void submit()}>{s("Close the day", "Tag abschließen")}</button>
-        {missingReason && <span className="t-xs u-muted">{s("Add a reason for every ⚠️ point.", "Für jeden ⚠️-Punkt einen Grund angeben.")}</span>}</div>
+        {missingReason && <span className="t-xs u-muted">{s("Add a reason for every open point.", "Für jeden offenen Punkt einen Grund angeben.")}</span>}</div>
     </>}
     {data.closed?.note && <p>{data.closed.note}</p>}
 

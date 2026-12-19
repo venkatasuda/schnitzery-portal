@@ -29,7 +29,7 @@ export default function PerformanceBand({ trend, labourTarget, flash, t, locale 
   const labourTone = last?.labourPct == null || labourTarget == null ? "" : last.labourPct <= labourTarget ? " good" : last.labourPct <= labourTarget + 3 ? " warn" : " bad";
   const tiles = [
     { key: "sales", label: t("cockpit.sales"), value: last?.sales == null ? "—" : `${last.salesComplete ? "" : "≥ "}${money(last.sales)}`, fmt: (w: WeekRow) => w.sales == null ? "—" : `${w.salesComplete ? "" : "≥ "}${money(w.sales)}`, ch: last?.salesComplete && prev?.salesComplete ? change(last?.sales, prev?.sales, "pct", "up") : null, series: trend.map((w) => w.sales), faded: trend.map((w) => !w.salesComplete), href: "/analytics", tone: "" },
-    { key: "labour", label: t("cockpit.labour"), value: formatPct(last?.labourPct, locale), fmt: (w: WeekRow) => formatPct(w.labourPct, locale), ch: change(last?.labourPct, prev?.labourPct, "pt", "down"), series: trend.map((w) => w.labourPct), href: "/labor", tone: labourTone, sub: labourTarget != null ? t("cockpit.target", { n: labourTarget }) : undefined },
+    { key: "labour", label: t("cockpit.labour"), value: formatPct(last?.labourPct, locale), fmt: (w: WeekRow) => formatPct(w.labourPct, locale), ch: change(last?.labourPct, prev?.labourPct, "pt", "down"), series: trend.map((w) => w.labourPct), href: "/labor", tone: labourTone, sub: labourTarget != null ? t("cockpit.target", { n: labourTarget }) : undefined, target: labourTarget },
     { key: "splh", label: t("insights.splh"), value: last?.splh == null ? "—" : money(last.splh), fmt: (w: WeekRow) => w.splh == null ? "—" : money(w.splh), ch: change(last?.splh, prev?.splh, "eur", "up"), series: trend.map((w) => w.splh), href: "/labor", tone: "" },
     { key: "hours", label: t("perf.hours"), value: last ? `${Math.round(last.hours)} h` : "—", fmt: (w: WeekRow) => `${Math.round(w.hours)} h`, ch: change(last?.hours, prev?.hours, "h", "none"), series: trend.map((w) => w.hours), href: "/schedule/compare", tone: "" },
   ];
@@ -52,7 +52,7 @@ export default function PerformanceBand({ trend, labourTarget, flash, t, locale 
               <span className="ui-muted"> {t("perf.vsWeekBefore")}</span>
               {x.sub && <span className="ui-muted"> · {x.sub}</span>}
             </span>
-            <Spark values={x.series} faded={x.faded} label={`${x.label} · ${t("insights.trend")}`} />
+            <Spark values={x.series} faded={x.faded} target={"target" in x ? x.target : null} label={`${x.label} · ${t("insights.trend")}`} />
           </PerfDetail>
         ))}
       </div>

@@ -1786,3 +1786,5 @@ button.perf-tile { font: inherit; text-align: left; cursor: pointer; }
 /* Undo bar after a reversible stock action (Batches & expiry). */
 .undo-bar { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1000; display: flex; align-items: center; gap: var(--space-3); max-width: calc(100vw - 32px); padding: 10px 12px 10px 16px; border-radius: 999px; background: var(--text); color: var(--surface); box-shadow: var(--shadow); font-size: var(--text-sm); }
 .undo-bar button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--action); color: var(--on-action); font-weight: 700; cursor: pointer; }
+.spark-target { stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+.toast-icon { flex-shrink: 0; margin-right: 8px; vertical-align: -3px; }

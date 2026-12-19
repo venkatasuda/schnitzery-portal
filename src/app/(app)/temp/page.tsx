@@ -98,7 +98,7 @@ export default function TempPage() {
         <div className={`temp-summary${summary.breachesToday > 0 ? " is-bad" : summary.pending > 0 ? "" : " is-done"}`}>
           <strong>{s("Today", "Heute")}: {summary.doneChecks} / {summary.totalChecks} {s("checks", "Kontrollen")}</strong>
           {summary.breachesToday > 0 && <span className="tone-danger">{t("temp.breachesToday", { n: summary.breachesToday })}</span>}
-          <span aria-hidden="true">{summary.breachesToday > 0 ? "⚠️" : summary.pending > 0 ? "🕒" : "✅"}</span>
+          <Icon e={summary.breachesToday > 0 ? "⚠" : summary.pending > 0 ? "🕐" : "✅"} size={18} />
         </div>
       )}
 
@@ -151,7 +151,7 @@ export default function TempPage() {
                     </div>
                     {oor && (
                       <div className="u-mt-3">
-                        <div className="t-xs tone-danger mb-2">⚠️ {t("temp.outOfRange")}</div>
+                        <div className="t-xs tone-danger mb-2"><Icon className="u-icon-inline" e="⚠" size={12} /> {t("temp.outOfRange")}</div>
                         <input className="form-input" aria-label={t("temp.correctivePh")} value={action[u.id] ?? ""} onChange={(e) => setAction((s) => ({ ...s, [u.id]: e.target.value }))}
                           placeholder={t("temp.correctivePh")} />
                       </div>

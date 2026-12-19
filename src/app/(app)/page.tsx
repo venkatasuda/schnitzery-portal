@@ -148,7 +148,7 @@ export default async function HomePage() {
 
   return (
     <div className="fade-up">
-      {isManager ? <div className="dashboard-page-heading"><div><h1>{t("workspace.dashboard")}</h1><p>{greeting}, {firstName} · {t("roles." + role)}</p></div><Link href={isHQ ? "/my-branches" : "/ops"} className="btn-secondary">{isHQ ? t("org.title") : t("home.dailyOps")} <Icon e="↗" size={16} /></Link></div> : <div className="profile-pill">
+      {isManager ? <div className="dashboard-page-heading"><div><h1>{t("workspace.dashboard")}</h1><p>{new Date().toLocaleDateString(locale === "de" ? "de-DE" : "en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Berlin" })}</p></div><Link href={isHQ ? "/my-branches" : "/ops"} className="btn-secondary">{isHQ ? t("org.title") : t("home.dailyOps")} <Icon e="↗" size={16} /></Link></div> : <div className="profile-pill">
         {profile?.avatar_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img className={`avatar${isManager ? " mgr" : ""}`} src={profile.avatar_url} alt="" style={{ objectFit: "cover" }} />

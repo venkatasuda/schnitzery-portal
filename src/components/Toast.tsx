@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import { serverText } from "@/lib/i18n/serverMessages";
+import Icon from "@/components/Icon";
 
 const LEADING_EMOJI = new RegExp("^\\p{Extended_Pictographic}", "u"); // ES2017 target: no regex literal
 
@@ -39,8 +40,8 @@ export default function ToastHost() {
       {items.map((t) => {
         const text = serverText(t.message, locale);
         // Many messages already start with ✅/⚠️; don't print the icon twice.
-        const icon = LEADING_EMOJI.test(text) ? "" : t.type === "error" ? "⚠️ " : t.type === "success" ? "✅ " : "";
-        return <div key={t.id} className={`toast ${t.type}`} role={t.type === "error" ? "alert" : undefined}>{icon}{text}</div>;
+        const icon = LEADING_EMOJI.test(text) ? null : t.type === "error" ? "⚠" : t.type === "success" ? "✅" : null;
+        return <div key={t.id} className={`toast ${t.type}`} role={t.type === "error" ? "alert" : undefined}>{icon && <Icon e={icon} size={16} className="toast-icon" />}{text}</div>;
       })}
       <style>{`@keyframes schToastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes schShimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}`}</style>
     </div>

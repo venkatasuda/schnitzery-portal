@@ -138,7 +138,7 @@ export default function DocumentsSection() {
             return (
               <div key={type} className="card p-3">
                 <div className="d-flex ai-c gap-3">
-                  <span className="t-2xl">{iconOf(type)}</span>
+                  <Icon e={iconOf(type)} size={24} />
                   <div className="u-grow">
                     <div className="ui-strong">{docLabel(type)}</div>
                     <div className="doc-meta u-ellipsis">{cur.file_name}</div>

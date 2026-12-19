@@ -7,6 +7,7 @@ import { toast } from "@/components/Toast";
 import { CardSkeleton } from "@/components/Skeleton";
 import { useLang } from "@/components/LanguageProvider";
 import NativeDialog from "@/components/NativeDialog";
+import Icon from "@/components/Icon";
 
 const ICON: Record<string, string> = {
   id_card: "🪪", tax_id: "🧾", contract: "📄", health_certificate: "🩺",
@@ -94,7 +95,7 @@ export default function EmployeeDocuments({ userId }: { userId: string }) {
           const color = it.status === "missing" && it.isRequired ? "#ec7063" : info.color;
           return (
             <div key={it.docType} className="doc-row">
-              <span className="t-xl">{iconOf(it.docType)}</span>
+              <Icon e={iconOf(it.docType)} size={20} />
               <div className="u-grow">
                 <div className="t-sm fw-6 u-text">{docLabel(it.docType)}</div>
                 <div className="doc-meta">{it.isRequired ? t("docw.required") : t("docw.optional")}</div>
@@ -120,7 +121,7 @@ export default function EmployeeDocuments({ userId }: { userId: string }) {
             return (
               <div key={type} className="card p-3">
                 <div className="d-flex ai-c gap-3">
-                  <span className="t-2xl">{iconOf(type)}</span>
+                  <Icon e={iconOf(type)} size={24} />
                   <div className="u-grow">
                     <div className="ui-strong">{docLabel(type)}</div>
                     <div className="doc-meta u-ellipsis">{cur.file_name}</div>

@@ -497,7 +497,7 @@ export default function RosterPage() {
                         title={t("roster.swapHint")}><b>{e.name}</b> ⇄</button> <span className="u-muted">· {teamLabel(e.team)} · {shiftLabel(e.shift)}</span>
                     </div>
                     {submitted(e.user_id) && !availableDay(e.user_id, day) && (
-                      <span className="ui-tag-warn u-nowrap">⚠ {t("roster.notAvail")}</span>
+                      <span className="ui-tag-warn u-nowrap"><Icon className="u-icon-inline" e="⚠" size={12} /> {t("roster.notAvail")}</span>
                     )}
                     <button disabled={saving} aria-label={t("roster.removeShift",{name:e.name})} onClick={() => removeEntry(day, i)} className="ui-remove-btn">×</button>
                   </div>

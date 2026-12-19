@@ -74,7 +74,7 @@ export default function StockAlertsPage() {
         </div>
         <button onClick={alertMe} disabled={notifying}
           className="btn-gold u-nowrap">
-          {notifying ? t("salert.sending") : `🔔 ${t("salert.alertMe")}`}
+          {notifying ? t("salert.sending") : t("salert.alertMe")}
         </button>
       </div>
 

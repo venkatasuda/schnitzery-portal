@@ -245,7 +245,7 @@ export default function StaffPage() {
               <Field label={t("profile.contractHours")}><input className="form-input" type="number" value={addForm.contract_hours} onChange={(e) => setAddForm({ ...addForm, contract_hours: e.target.value })} /></Field>
             </div>
             <Field label={t("profile.phone")}><input className="form-input" value={addForm.phone} onChange={(e) => setAddForm({ ...addForm, phone: e.target.value })} /></Field>
-            {addMsg && <div className={`t-sm u-center mb-3 ${addMsg.startsWith("✅") ? "ui-msg-ok" : "ui-msg-err"}`} role="status">{addMsg}</div>}
+            {addMsg && <div className={`t-sm u-center mb-3 ${addMsg === t("staff.created") ? "ui-msg-ok" : "ui-msg-err"}`} role="status">{addMsg}</div>}
             <div className="u-hstack">
               <button disabled={adding} onClick={() => setShowAdd(false)} className="btn-secondary u-flex1">{t("common.cancel")}</button>
               <button className="btn-gold u-flex1" onClick={createStaff} disabled={adding}>{adding ? t("staff.creating") : t("staff.createStaff")}</button>
@@ -282,7 +282,7 @@ export default function StaffPage() {
                   {(p.full_name || "?")[0].toUpperCase()}
                 </div>
                 <div className="u-flex1">
-                  <div className="t-lg fw-6">{p.full_name || "—"} {p.employee_code && <span className="ui-muted">· {p.employee_code}</span>}{filter === "former" && <span className="ui-muted"> · {t("staff.former")}</span>}{p.login_locked && <span className="ui-tag-danger">🔒 {t("staff.locked")}</span>}{endsSoon(p.contract_end) && <span className="ui-tag-warn">{locale === "de" ? `Vertrag endet ${fmtDay(p.contract_end, locale)}` : `Contract ends ${fmtDay(p.contract_end, locale)}`}</span>}{endsSoon(p.probation_end) && <span className="ui-tag-warn">{locale === "de" ? `Probezeit endet ${fmtDay(p.probation_end, locale)}` : `Probation ends ${fmtDay(p.probation_end, locale)}`}</span>}</div>
+                  <div className="t-lg fw-6">{p.full_name || "—"} {p.employee_code && <span className="ui-muted">· {p.employee_code}</span>}{filter === "former" && <span className="ui-muted"> · {t("staff.former")}</span>}{p.login_locked && <span className="ui-tag-danger"><Icon className="u-icon-inline" e="🔒" size={12} /> {t("staff.locked")}</span>}{endsSoon(p.contract_end) && <span className="ui-tag-warn">{locale === "de" ? `Vertrag endet ${fmtDay(p.contract_end, locale)}` : `Contract ends ${fmtDay(p.contract_end, locale)}`}</span>}{endsSoon(p.probation_end) && <span className="ui-tag-warn">{locale === "de" ? `Probezeit endet ${fmtDay(p.probation_end, locale)}` : `Probation ends ${fmtDay(p.probation_end, locale)}`}</span>}</div>
                   <div className="ui-muted">{p.team ? teamLabel(p.team) : t("directory.noTeam")} · {p.shift_leader && p.role === "staff" ? leadLabel : roleLabel(p.role)} · {p.contract_type ? contractLabel(p.contract_type) : "—"}</div>
                 </div>
               </div>
@@ -302,8 +302,8 @@ export default function StaffPage() {
                     <>
                       <button onClick={() => startEdit(p)} className="workspace-button">{t("common.edit")}</button>
                       <ActionsMenu label={locale === "de" ? "Weitere Aktionen" : "More actions"}>
-                      <button onClick={() => resetPassword(p.id)} className="workspace-button">🔑 {t("staff.resetPw")}</button>
-                      {p.login_locked && <button onClick={() => unlock(p.id)} className="workspace-button success">🔓 {t("staff.unlock")}</button>}
+                      <button onClick={() => resetPassword(p.id)} className="workspace-button"><Icon className="u-icon-inline" e="🔑" size={14} /> {t("staff.resetPw")}</button>
+                      {p.login_locked && <button onClick={() => unlock(p.id)} className="workspace-button success"><Icon className="u-icon-inline" e="🔓" size={14} /> {t("staff.unlock")}</button>}
                       <button onClick={() => setConfirmRemoveId(p.id)} className="workspace-button danger">{t("staff.remove")}</button>
                       </ActionsMenu>
                     </>

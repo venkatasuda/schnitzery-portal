@@ -28,7 +28,7 @@ export default function MyPayslips() {
 
   return (
     <section className="card mt-4" aria-labelledby="payslips-title">
-      <div className="card-title" id="payslips-title">💶 {s("Payslips", "Lohnabrechnungen")}</div>
+      <div className="card-title" id="payslips-title">{s("Payslips", "Lohnabrechnungen")}</div>
       {failed ? <p className="ui-sub">{s("Payslips could not be loaded.", "Lohnabrechnungen konnten nicht geladen werden.")}</p>
         : slips == null ? <p className="ui-sub" aria-busy="true">{s("Loading…", "Wird geladen…")}</p>
         : !slips.length ? <p className="ui-sub">{s("No payslips yet. Your manager uploads them each month.", "Noch keine Lohnabrechnungen. Die Leitung lädt sie monatlich hoch.")}</p>

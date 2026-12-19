@@ -212,7 +212,7 @@ export default function CoverPage() {
                     {c.requester?.full_name} {c.return_work_date ? "⇄" : "→"} {c.claimer?.full_name || <span className="tone-info">{t("cover.awaitingClaim")}</span>}{swapLabel(c)}
                   </div>
                   {c.reason && <div className="ui-quote">“{c.reason}”</div>}
-                  {(c.warnings || []).map((w: any, i: number) => <div key={i} className="ui-note tone-warn">⚠ {warnText(w)}</div>)}
+                  {(c.warnings || []).map((w: any, i: number) => <div key={i} className="ui-note tone-warn"><Icon className="u-icon-inline" e="⚠" size={13} /> {warnText(w)}</div>)}
                   {c.status === "claimed" ? (
                     <div className="ui-row-actions">
                       <button className="btn-gold" onClick={() => doDecide(c.id, "approved", c.warnings)} disabled={busy === c.id}>{busy === c.id ? "…" : t("cover.approve")}</button>

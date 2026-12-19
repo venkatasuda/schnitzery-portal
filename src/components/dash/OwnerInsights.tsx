@@ -14,14 +14,17 @@ export type Insights = {
 const HEALTH_HREF: Record<HealthPart["key"], string> = { temps: "/temp", checklists: "/checklist-status", sales: "/labor", approvals: "/approvals" };
 
 // Tiny bar series; null weeks are a gap, partial weeks are drawn faded.
-export function Spark({ values, faded, label }: { values: (number | null)[]; faded?: boolean[]; label: string }) {
-  const max = Math.max(1, ...values.map((v) => v ?? 0));
+// target: optional goal drawn as a dashed line (e.g. labour % target), so over/under is visible at a glance.
+export function Spark({ values, faded, label, target }: { values: (number | null)[]; faded?: boolean[]; label: string; target?: number | null }) {
+  const max = Math.max(1, ...values.map((v) => v ?? 0), target ?? 0);
   const W = Math.max(1, values.length) * 14;
+  const ty = target != null ? 32 - (target / max) * 30 : null;
   return (
     <svg className="spark" viewBox={`0 0 ${W} 32`} role="img" aria-label={label} preserveAspectRatio="none">
       {values.map((v, i) => v == null ? null : (
         <rect key={i} x={i * 14 + 2} width={10} y={32 - Math.max(2, (v / max) * 30)} height={Math.max(2, (v / max) * 30)} rx={2} opacity={faded?.[i] ? 0.35 : 1} />
       ))}
+      {ty != null && <line className="spark-target" x1={0} x2={W} y1={ty} y2={ty} />}
     </svg>
   );
 }
